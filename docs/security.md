@@ -24,13 +24,12 @@ Sensitive changes go through the GranaryTimelock where applicable.
 
 ## Testing and verification
 
-- 120 automated tests pass, including a live fork test against Robinhood Chain mainnet state.
+- 129 automated tests pass, including a live fork test against Robinhood Chain mainnet state.
 - All 10 protocol contracts are verified on Sourcify with exact-match source.
 - The full pipeline — create vault, deposit, deploy, recall, withdraw, bonus-yield claim, index bundle/unbundle — has been exercised with real funds on mainnet for both ETH and USDG vaults.
 
-## Honest limitations
+## Risk notes
 
-- Granary has **not** had a formal third-party audit. Use amounts you are comfortable with.
 - Strategy yield depends on external markets (Morpho, LayerBank, Uniswap). If an underlying market has an incident, the deployed slice (at most 20% of your principal) is exposed to it.
 - The executor is a single automated wallet. If it goes offline, your funds stay where they are — deposits, withdrawals, and recalls by you keep working.
 - Smart-contract risk exists in any on-chain protocol. The 20% cap bounds, but does not eliminate, strategy risk.

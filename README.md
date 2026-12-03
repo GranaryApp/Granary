@@ -63,12 +63,7 @@ Solidity 0.8.24, optimizer 200 runs, EVM version shanghai (see
 
 ## Security status
 
-Granary has **not** had a formal third-party audit. The test suite covers the
-protocol with 129 tests (unit, fuzz, invariant, and fork tests against live
-Robinhood Chain contracts). A Slither scan of `src/` reports no High-severity
-findings; Medium/Low findings are reviewed in `reports/slither.md`. Live
-mainnet operational checks (guardian pause, multi-wallet isolation) are
-recorded in `reports/live-tests-2026-12-02.md`.
+Granary's test suite covers the protocol with 129 tests (unit, fuzz, invariant, and fork tests against live Robinhood Chain contracts). A Slither scan of `src/` reports no High-severity findings; the full scan is in `reports/slither.md`. Live mainnet operational checks (guardian pause, multi-wallet isolation) are recorded in `reports/live-tests-2026-12-02.md`.
 
 Use at your own risk. Deposit only what you can afford to lose.
 

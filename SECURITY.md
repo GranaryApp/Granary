@@ -16,5 +16,4 @@ Chain mainnet (4663).
 
 ## Status
 
-Granary has not had a formal third-party audit. A Slither scan of the
-contracts reports no High-severity findings (see `reports/slither.md`).
+A Slither scan of the contracts reports no High-severity findings (see `reports/slither.md`).

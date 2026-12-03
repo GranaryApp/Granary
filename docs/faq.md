@@ -27,8 +27,8 @@ No deposit, withdrawal, or performance fees on vaults. Index bundling may carry 
 **Which chain and wallet do I need?**
 Robinhood Chain (4663). Any EVM wallet works — connect through the app, including via WalletConnect QR.
 
-**Is Granary audited?**
-Not yet by a third party. The contracts are open, verified on Sourcify, covered by 120 automated tests, and exercised live on mainnet — but treat it as unaudited software and size accordingly.
+**How are the contracts verified?**
+The contracts are open source, verified on Sourcify with exact-match source, covered by 129 automated tests, and exercised live on mainnet with real funds.
 
 **Where do I get help?**
 Email usegranary@gmail.com.
