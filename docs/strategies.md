@@ -11,7 +11,7 @@ Supplies USDG to the Morpho Steakhouse USDG vault (an ERC-4626 vault) and earns 
 - Contract: `0x7648e6843548eE5c29A0c8901A128563Bc656621`
 - Underlying: Morpho Steakhouse USDG vault `0xBeEff033F34C046626B8D0A041844C5d1A5409dd`
 
-### AaveLendingStrategy (WETH)
+### AaveLendingStrategy — WETH lending via LayerBank (Aave V3 fork)
 
 Supplies WETH to the LayerBank lending market (Aave V3 style) on Robinhood Chain and earns supply yield. Positions are tracked per vault in scaled aToken units and valued with the reserve's income index.
 

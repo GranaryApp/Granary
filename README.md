@@ -30,7 +30,7 @@ Live app: https://www.usegranary.app
 | TwapOracle | `0x4d828BD4a4c277f0d83e5E791c51867a9664870E` |
 | LendingStrategy (USDG) | `0x7648e6843548eE5c29A0c8901A128563Bc656621` |
 | LiquidityStrategy (USDG) | `0x15057c7F67D8063be7210a5C5b5a6Cf2f3f3FF03` |
-| AaveLendingStrategy (WETH) | `0xc4b5357534af8aBD365a60C17AC53BF8bc2962Bc` |
+| AaveLendingStrategy — WETH lending via LayerBank (Aave V3 fork) | `0xc4b5357534af8aBD365a60C17AC53BF8bc2962Bc` |
 | SheafFactory | `0x32F74a4632b2AA98e683d3D28737cBDd163913Bd` |
 | SheafBasket implementation | `0x4948c56daA996F91aF8635AF083a4aDA6dB55358` |
 | GranaryTimelock | `0xd6a29EFCEc8f30F40153E95ca90FCeBF892818a5` |
