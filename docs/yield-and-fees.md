@@ -18,5 +18,5 @@ Separately from strategy earnings, Granary operates a **YieldReserve**: a pre-fu
 ## Fees
 
 - **Vaults:** no deposit fee, no withdrawal fee, no performance fee is charged by the vault contracts. Strategy earnings go to your principal in full.
-- **Indexes:** bundling may include a small mint fee in index units (shown before you confirm; currently zero on the test index).
+- **Indexes:** bundling may include a small mint fee in index units, shown before you confirm.
 - **Network gas:** you pay Robinhood Chain gas for your own transactions (create, deposit, withdraw, recall, bundle, unbundle). Executor transactions are paid by the protocol.
