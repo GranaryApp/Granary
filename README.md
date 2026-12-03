@@ -5,7 +5,7 @@ their own vaults ("Silos") for ETH or USDG, pick a risk profile, and a capped
 share of each deposit is deployed into approved yield strategies. Users can
 also bundle tokenized stocks into on-chain indexes ("Sheaves").
 
-Live app: https://granary-chi.vercel.app
+Live app: https://www.usegranary.app
 
 ## How it works
 
