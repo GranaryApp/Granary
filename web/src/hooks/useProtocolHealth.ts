@@ -12,7 +12,7 @@ export const OWNERSHIP_ACCEPT_OP = "0xba4564d200337f964219e00ad45e86b3acc198922a
 
 export type OwnerKind = "safe" | "timelock" | "other";
 
-export type StrategyLoss = { total: bigint; events: number };
+export type StrategyLoss = { total: bigint; events: number; provisional: bigint };
 
 function ownerKind(owner: string | undefined): OwnerKind | undefined {
   if (!owner) return undefined;
@@ -84,21 +84,26 @@ export function useProtocolHealth() {
       const res = await fetch("/api/losses");
       if (!res.ok) throw new Error("loss scan unavailable");
       const data = (await res.json()) as {
-        losses: { strategy: string; total: string; events: number }[];
+        losses: { strategy: string; total: string; events: number; provisional?: string }[];
+        provisionalSupported?: boolean;
+        complete?: boolean;
       };
+      // A partial scan must never render as "None recorded".
+      if (data.complete === false) throw new Error("loss scan incomplete");
       const byStrategy = new Map<string, StrategyLoss>();
       for (const entry of data.losses) {
         byStrategy.set(entry.strategy.toLowerCase(), {
           total: BigInt(entry.total),
           events: entry.events,
+          provisional: BigInt(entry.provisional ?? "0"),
         });
       }
-      return byStrategy;
+      return { byStrategy, provisionalSupported: data.provisionalSupported === true };
     },
   });
 
   const lossFor = (strategy: Address): StrategyLoss | undefined =>
-    strategyLosses.data?.get(strategy.toLowerCase());
+    strategyLosses.data?.byStrategy.get(strategy.toLowerCase());
 
   return {
     owner,
@@ -127,6 +132,8 @@ export function useProtocolHealth() {
     layerBankLoss: lossFor(externalAddresses.aaveStrategy),
     liquidityLoss: lossFor(addresses.liquidityStrategy),
     lossesKnown: strategyLosses.data !== undefined,
+    /** false while live contracts predate LossProvisional: provisional is n/a, not zero. */
+    provisionalSupported: strategyLosses.data?.provisionalSupported ?? false,
     isLoading: reads.isLoading,
     isError: reads.isError,
   };
