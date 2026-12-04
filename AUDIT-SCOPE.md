@@ -1,8 +1,14 @@
 # Granary audit scope (engagement document)
 
 Prepared 2026-12-04. This document defines the scope for a third-party
-security audit engagement. The engagement contract must be signed before
-the next-version factory deployment; the report itself may follow.
+security audit engagement.
+
+**Audit pending, target Q1 2027.** Trigger: as soon as TVL passes $50,000
+or before deposits are opened to the public, whichever comes first. Until
+the audit is complete, deposits are not opened to the general public; the
+next-version contracts run for the team and for users who read the code
+themselves. The engagement contract must be signed when the trigger hits;
+the report itself may follow.
 
 ## Code under audit
 
