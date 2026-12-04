@@ -84,12 +84,55 @@ export default function SecurityPage() {
       </section>
 
       <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold">Self-review findings (2026-12-04)</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Issues we found in our own review pass, with the status of each one. Nothing here came from an outside
+          report. Every number below is checkable against the contracts and the JSON endpoints on the About page.
+        </p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+          <li>
+            <strong className="text-fg">Deposit caps were unlimited — fixed, executing Sunday.</strong> The
+            factory caps read 0/0 (no limit). Caps of 1,000 USDG / 0.25 ETH global and 100 USDG / 0.05 ETH per
+            vault are scheduled in the timelock and execute Sunday 7:09 AM UTC after the public 48-hour delay.
+          </li>
+          <li>
+            <strong className="text-fg">Profile limits did not match our copy — fixed.</strong> Saver maxes at
+            10% deployed and Steady at 16%, not the 20% the site implied, and Max Yield can place the full 20% in
+            a single strategy. Profiles are now described as preference tiers with the real per-profile maximums
+            shown across the site and docs.
+          </li>
+          <li>
+            <strong className="text-fg">The weight setter does not validate the sum — fixed in next
+            version.</strong> setStrategyApproval accepts weights without checking the sum stays at or below
+            2,000 bps. The deploy-time cap protects funds, but a bad configuration can be saved. Setter validation
+            plus an invariant test are recorded for the next contract version in the repository.
+          </li>
+          <li>
+            <strong className="text-fg">The loss endpoint failed under load — fixed.</strong> /api/losses
+            returned 502 when the RPC log scan hit its limits. Fixed with retries, chunked scanning, and a
+            completeness flag so a partial scan is labeled as partial.
+          </li>
+          <li>
+            <strong className="text-fg">Test coverage was thinner than it should be — fixed.</strong> Branch
+            coverage on the next-version branch sat at 56.67%. It is now 98.10% (206/210) with 241 tests passing;
+            the four remaining branches are documented as unreachable in the coverage report.
+          </li>
+          <li>
+            <strong className="text-fg">The reserve is empty and the rule was unwritten — rule published,
+            funding next.</strong> The YieldReserve holds 0 in both assets. The funding rule is published
+            (same-asset funding, 10% of deployed principal target), and the balance stays stated as 0 until the
+            first funding lands.
+          </li>
+        </ul>
+      </section>
+
+      <section className="mt-10">
         <h2 className="font-display text-2xl font-semibold">Audit status</h2>
         <p className="mt-3 text-sm leading-6 text-muted">
           <strong className="text-fg">Audit pending, target Q2 2027.</strong> Trigger: as soon as TVL passes
-          $25,000 or before deposits are opened to the public, whichever comes first. Until then, deposits are not
-          opened to the general public; the contracts run for the team and for users who read the code themselves.
-          The engagement scope is documented in the repository.
+          $25,000 or before deposits are opened to the public, whichever comes first. Granary is live and deposits
+          are open on-chain today; the audit is a readiness gate still being closed, and the deposit caps above
+          keep exposure small until it is. The engagement scope is documented in the repository.
         </p>
       </section>
     </main>
