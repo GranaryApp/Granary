@@ -49,13 +49,6 @@ your research:
 - Do not disclose the issue publicly until it is fixed or 90 days have
   passed since your report, whichever comes first.
 
-## Rewards
-
-Valid reports are rewarded based on severity and impact, assessed case by
-case and paid in ETH or USDG on Robinhood Chain. Issues that could lead to
-loss of user funds, bypass the deployment caps, or break the exit paths
-(deposit, withdraw, recall, unbundle) are treated as the highest severity.
-
 ## Status
 
 - A Slither scan of the contracts reports no High-severity findings (see
