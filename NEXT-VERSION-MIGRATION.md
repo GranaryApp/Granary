@@ -91,3 +91,17 @@ Until step 7 (web cutover), nothing user-facing changes: the new factory
 can be abandoned at zero cost. After cutover, rollback is pointing the web
 and executor back at the old factory; legacy Silos are unaffected either
 way because withdrawals never depend on the web app.
+
+## Deferred to the following version (febri, 2026-12-04)
+
+Config-setter hardening for `GranaryFactory.setStrategyApproval`. The 20%
+hard cap is already enforced at deploy time in `Silo.deploy`
+(`ExceedsCap`), so these are belt-and-suspenders, not cap fixes:
+
+1. Validate the sum of a profile's strategy weights never exceeds
+   `DEPLOY_CAP_BPS` (2000) when the setter is called.
+2. Reject `maxWeightBps == 0` for an approved strategy (an approved but
+   unusable strategy is a silent config bug).
+3. Add an invariant test asserting the sum of weights per profile never
+   exceeds the cap after any sequence of setter calls (not only the
+   deploy-time fuzz test).
