@@ -111,8 +111,9 @@ export default function CreateVaultPage() {
     <div className="mx-auto max-w-2xl">
       <PageHeader section="Vaults" title="Create a Vault" mark="seedling">
         Your vault, your keys. Pick a deposit asset and a profile. Profiles differ only in their approved
-        strategies and weight limits; every profile shares the same hard cap of 20% of principal deployed in
-        total. Connect your wallet to see each profile&apos;s live weights.
+        strategies and per-strategy weight limits, under one protocol-wide hard cap of 20% of principal deployed
+        in total. Saver caps at 10% deployed in total and Steady at 16%; Max Yield can place the full 20% in a
+        single strategy. Connect your wallet to see each profile&apos;s live weights.
       </PageHeader>
 
       {!isConnected ? (

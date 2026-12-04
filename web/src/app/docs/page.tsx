@@ -149,7 +149,10 @@ export default function DocsPage() {
       <P>
         Every profile is bound by the same hard rules: at most 20% of principal deployed in total, a maximum
         weight per strategy that rises with the profile (5% for Saver up to 20% for Max Yield), and only strategies
-        approved for your profile can receive funds. Profiles set how the 20% may be spread across strategies; they do not change the 20% total. The per-strategy weights themselves are set through the timelock (48-hour public delay) and can be changed: the spread is a current setting, not a guarantee, and the full 20% could be concentrated in a single strategy. Only the 20% total is fixed in code. Approvals
+        approved for your profile can receive funds. The effective maximum per profile is the lower of 20% and the
+        sum of its strategy weights: Saver caps at 10% deployed in total, Steady at 16%, and only Balanced and
+        above can reach the full 20%. Max Yield can place that entire 20% in a single strategy, so one strategy
+        failure there can lose the full deployed share. Profiles set how the 20% may be spread across strategies; they do not change the 20% total. The per-strategy weights themselves are set through the timelock (48-hour public delay) and can be changed: the spread is a current setting, not a guarantee, and the full 20% could be concentrated in a single strategy. Only the 20% total is fixed in code. Approvals
         are visible on-chain. Deposit at any time (minimums apply: 0.005 ETH or 10 USDG); withdraw free funds at any time. There are no lockups
         and no withdrawal queues.
       </P>

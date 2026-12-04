@@ -23,8 +23,8 @@ You can create multiple vaults — for example one ETH vault and one USDG vault,
 
 Every profile is bound by the same hard rules:
 
-- **At most 20% of principal deployed**, enforced on-chain.
-- Each strategy has a **maximum weight per profile** (5% for Saver up to 20% for Max Yield), set by the protocol timelock owner after a 48-hour public delay. The executor can never exceed it.
+- **At most 20% of principal deployed**, enforced on-chain at deploy time (`Silo.deploy` reverts above the cap, whatever the configured weights say).
+- Each strategy has a **maximum weight per profile** (5% for Saver up to 20% for Max Yield), set by the protocol timelock owner after a 48-hour public delay. The executor can never exceed it. The effective maximum per profile is the lower of 20% and the sum of its strategy weights: Saver caps at 10% deployed in total, Steady at 16%, and only Balanced and above can reach the full 20%. Max Yield can place that entire 20% in a single strategy, so one strategy failure there can lose the full deployed share.
 - Only **approved strategies** for your profile can receive funds. Approvals are visible on-chain.
 
 ## Depositing and withdrawing

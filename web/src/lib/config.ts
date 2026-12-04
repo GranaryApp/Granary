@@ -133,12 +133,12 @@ export interface RiskProfile {
 
 /** Display names and one-line postures for the six profiles. Percentages are the per-strategy max weight. No return figures: yield is never guaranteed. */
 export const PROFILES: RiskProfile[] = [
-  { name: "Saver", description: "Spreads deployment thinnest: up to 5% of principal in any single strategy." },
-  { name: "Steady", description: "Up to 8% of principal in any single strategy." },
-  { name: "Balanced", description: "Up to 11% of principal in any single strategy." },
-  { name: "Growth", description: "Up to 14% of principal in any single strategy." },
-  { name: "Bold", description: "Up to 17% of principal in any single strategy." },
-  { name: "Max Yield", description: "Up to 20% of principal in any single strategy." },
+  { name: "Saver", description: "Spreads deployment thinnest: up to 5% of principal in any single strategy, 10% deployed in total at most." },
+  { name: "Steady", description: "Up to 8% of principal in any single strategy, 16% deployed in total at most." },
+  { name: "Balanced", description: "Up to 11% of principal in any single strategy, 20% deployed in total at most." },
+  { name: "Growth", description: "Up to 14% of principal in any single strategy, 20% deployed in total at most." },
+  { name: "Bold", description: "Up to 17% of principal in any single strategy, 20% deployed in total at most." },
+  { name: "Max Yield", description: "Up to 20% of principal in a single strategy: the entire deployed share can sit in one strategy, so one strategy failure can lose the full deployed 20%." },
 ];
 
 export function profileLabel(profileId: number): string {
