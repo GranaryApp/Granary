@@ -67,7 +67,7 @@ There is no funded reward pool yet, and this page will not pretend otherwise.
 
 ## Audit status
 
-**Audit pending, target Q1 2027.** Trigger: as soon as TVL passes $50,000
+**Audit pending, target Q2 2027.** Trigger: as soon as TVL passes $50,000
 or before deposits are opened to the public, whichever comes first. Until
 then, deposits are not opened to the general public; the contracts run for
 the team and for users who read the code themselves. The engagement scope

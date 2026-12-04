@@ -77,7 +77,7 @@ export default function SecurityPage() {
       <section className="mt-10">
         <h2 className="font-display text-2xl font-semibold">Audit status</h2>
         <p className="mt-3 text-sm leading-6 text-muted">
-          <strong className="text-fg">Audit pending, target Q1 2027.</strong> Trigger: as soon as TVL passes
+          <strong className="text-fg">Audit pending, target Q2 2027.</strong> Trigger: as soon as TVL passes
           $50,000 or before deposits are opened to the public, whichever comes first. Until then, deposits are not
           opened to the general public; the contracts run for the team and for users who read the code themselves.
           The engagement scope is documented in the repository.
