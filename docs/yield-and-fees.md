@@ -13,6 +13,8 @@ Rates are set by those markets, not by Granary, and they change over time. Grana
 
 Separately from strategy earnings, Granary operates a **YieldReserve**: a pre-funded contract that can credit bonus yield to vaults. When bonus yield is credited to your vault, you claim it from the vault page and it is paid from the reserve. Bonus yield is only ever paid from funds actually deposited into the reserve — it is never minted or taken from other users.
 
+**Reserve funding rule.** The reserve is funded in the same asset as the vault it backs: USDG vaults are backed by USDG in the reserve, ETH vaults by ETH. A loss in one asset is only ever covered by reserve funds held in that same asset; reserve funds in a different asset do not count as cover. The funding target is 10% of deployed principal, and the reserve is topped up to that target before deposits are opened to the public. The live reserve balance per asset is shown on the About page.
+
 - YieldReserve: `0xfd6Ca76A67C9cC3924a1e157b24fcB70AC0aa73d`
 
 ## Fees

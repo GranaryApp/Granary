@@ -199,6 +199,12 @@ export default function DocsPage() {
         reserve, never minted, never taken from other users.
       </P>
       <P>
+        Reserve funding rule: the reserve is funded in the same asset as the vault it backs (USDG vaults by
+        USDG, ETH vaults by ETH). A loss in one asset is only covered by reserve funds in that same asset. The
+        funding target is 10% of deployed principal, topped up before deposits are opened to the public. The
+        live reserve balance per asset is on the About page.
+      </P>
+      <P>
         Vaults charge no deposit, withdrawal, or performance fees. You pay Robinhood Chain gas for your own
         transactions; executor transactions are paid by the protocol.
       </P>
