@@ -5,6 +5,7 @@ import { useReadContracts } from "wagmi";
 
 import { AddressLink } from "@/components/Common";
 import { useProtocolHealth } from "@/hooks/useProtocolHealth";
+import { useTimelockQueue } from "@/hooks/useTimelockQueue";
 import { factoryAbi, yieldReserveAbi } from "@/lib/abis";
 import { addresses, externalAddresses, isConfigured, links } from "@/lib/config";
 import { formatAmount, formatBps } from "@/lib/format";
@@ -88,6 +89,7 @@ export default function AboutPage() {
   const availableUsdg = value<bigint>(5);
   const factoryOwner = value<string>(6);
   const health = useProtocolHealth();
+  const queue = useTimelockQueue();
   const ownerLabel =
     factoryOwner === undefined
       ? undefined
@@ -253,6 +255,49 @@ export default function AboutPage() {
           ? "A loss marked provisional was booked while the strategy still held value for the Vault; that value can return as earnings on a later recall. Provisional amounts are part of the realized total, not subtracted from it."
           : "Provisional loss labeling is n/a in this version: the current contracts do not emit it, so no provisional figure is shown rather than a misleading zero."}
       </p>
+
+      <h2 id="timelock-queue" className="mt-12 font-display text-2xl font-semibold">Timelock queue</h2>
+      <p className="mt-1 text-sm text-muted">
+        Every admin change waits in the GranaryTimelock for 48 hours before it can execute. These are the
+        operations currently waiting, read live from chain events. Nothing here has taken effect yet.
+      </p>
+      {!queue.known ? (
+        <p className="card mt-4 px-5 py-4 text-sm text-muted">Reading the queue…</p>
+      ) : queue.ops && queue.ops.length > 0 ? (
+        <ul className="card mt-4 divide-y divide-line">
+          {queue.ops.map((op) => {
+            const grouped = new Map<string, number>();
+            for (const call of op.calls) grouped.set(call.fn, (grouped.get(call.fn) ?? 0) + 1);
+            const readyDate = new Date(Number(BigInt(op.readyAt)) * 1000);
+            return (
+              <li key={op.id} className="px-5 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-display font-semibold">
+                    {op.calls.length} call{op.calls.length === 1 ? "" : "s"} queued
+                  </p>
+                  <p className="text-sm text-muted">
+                    {op.ready ? "Ready to execute" : "Waiting"} · ready{" "}
+                    {readyDate.toUTCString().replace("GMT", "UTC")}
+                  </p>
+                </div>
+                <ul className="mt-2 space-y-1 text-sm text-muted">
+                  {[...grouped.entries()].map(([fn, count]) => (
+                    <li key={fn} className="font-mono text-xs">
+                      {fn}
+                      {count > 1 ? ` ×${count}` : ""}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 break-all font-mono text-xs text-muted">Operation {op.id}</p>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="card mt-4 px-5 py-4 text-sm text-muted">
+          The queue is empty. No admin change is waiting to execute.
+        </p>
+      )}
 
       <h2 id="contracts" className="mt-12 font-display text-2xl font-semibold">Contracts</h2>
       <p className="mt-1 text-sm text-muted">
