@@ -28,9 +28,9 @@ All contracts are deployed on Robinhood Chain (4663) and verified on Sourcify (e
 
 ## Roles
 
-- **Owner (Safe multisig, 2-of-3):** `0xf128e7c11ac38a718b5f404803ae0f937824bc4d` — owns the factory, yield reserve, and index factory; sets strategy approvals and caps. Cannot withdraw user funds.
+- **Owner (GranaryTimelock):** `0xd6a29EFCEc8f30F40153E95ca90FCeBF892818a5` — owns the factory, yield reserve, and index factory; sets strategy approvals and caps through operations scheduled publicly with a 48-hour delay. Cannot withdraw user funds.
 - **Executor:** the protocol automation wallet — can deploy and recall between vaults and approved strategies, and credit bonus yield from the reserve. Cannot withdraw user funds to any wallet.
-- **Guardian:** can pause new deposits at the factory level in an emergency. Pausing never blocks withdrawals or recalls.
+- **Guardian (Safe multisig, 2-of-3):** `0xf128e7c11ac38a718b5f404803ae0f937824bc4d` — can pause new deposits at the factory level in an emergency. Pausing never blocks withdrawals or recalls.
 - **Fee recipient:** receives index mint fees if any are charged.
 
 Explorer: https://robinhoodchain.blockscout.com

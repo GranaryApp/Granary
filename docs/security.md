@@ -16,11 +16,11 @@ Granary is designed so that the worst case is bounded by the contracts, not by t
 
 | Role | Can | Cannot |
 |---|---|---|
-| Safe (owner) | Approve/remove strategies, set caps, manage index allowlist | Withdraw or move user funds |
+| Timelock (owner) | Approve/remove strategies, set caps, manage index allowlist, after a 48-hour public delay | Withdraw or move user funds, act without the delay |
 | Executor | Deploy/recall between vaults and approved strategies, credit reserve bonuses | Withdraw to any wallet, exceed caps, change profiles |
 | Guardian | Pause new deposits | Block withdrawals or recalls, move funds |
 
-Sensitive changes go through the GranaryTimelock where applicable.
+All owner changes go through the GranaryTimelock: operations are scheduled publicly and execute only after a 48-hour delay. The Safe multisig is the guardian.
 
 ## Testing and verification
 

@@ -13,6 +13,7 @@ An index is a tokenized basket of Robinhood Chain stock tokens. One index token 
 
 - **Fully backed, in kind.** Every index token is backed by the exact underlying tokens held by the index contract. There is no rebalancing, no leverage, and no counterparty.
 - **No lockup.** Unbundling is available at any time and returns the underlying tokens immediately.
+- **Exit to stablecoin in the app.** Redemption is in kind by design: you receive the stock tokens themselves. The web app also offers an unbundle-and-sell flow that swaps the received stock tokens into USDG on Uniswap V3 in the same session, with a quoted estimate and a 1% slippage guard. Every constituent token carries an independent GoPlus Security scan in the app.
 - **Fees.** Index creation and bundling may carry a small fee paid in index units to the protocol fee recipient. The fee is shown in the app before you confirm; if it is zero, you receive the full amount.
 
 ## Contracts

@@ -35,8 +35,11 @@ Live app: https://www.usegranary.app
 | SheafBasket implementation | `0x4948c56daA996F91aF8635AF083a4aDA6dB55358` |
 | GranaryTimelock | `0xd6a29EFCEc8f30F40153E95ca90FCeBF892818a5` |
 
-Factory ownership sits with a 2-of-3 Safe:
-`0xf128e7c11ac38a718b5f404803ae0f937824bc4d`.
+Factory ownership sits with the GranaryTimelock
+(`0xd6a29EFCEc8f30F40153E95ca90FCeBF892818a5`): sensitive changes are
+scheduled publicly and execute only after a 48-hour delay. The 2-of-3 Safe
+(`0xf128e7c11ac38a718b5f404803ae0f937824bc4d`) is the guardian and can pause
+new deposits in an emergency; pausing never blocks withdrawals.
 
 All contracts are verified on Sourcify (exact match). External addresses
 (Uniswap, Morpho, LayerBank, stock tokens) are listed in

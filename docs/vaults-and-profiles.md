@@ -24,7 +24,7 @@ You can create multiple vaults — for example one ETH vault and one USDG vault,
 Every profile is bound by the same hard rules:
 
 - **At most 20% of principal deployed**, enforced on-chain.
-- Each strategy has a **maximum weight per profile** (5% for Saver up to 20% for Max Yield), set by the protocol Safe. The executor can never exceed it.
+- Each strategy has a **maximum weight per profile** (5% for Saver up to 20% for Max Yield), set by the protocol timelock owner after a 48-hour public delay. The executor can never exceed it.
 - Only **approved strategies** for your profile can receive funds. Approvals are visible on-chain.
 
 ## Depositing and withdrawing

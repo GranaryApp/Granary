@@ -27,7 +27,7 @@ Provides liquidity on Uniswap V3 within guardrails: full-range positions, a TWAP
 ## How strategies are approved
 
 - A strategy can only receive funds from vaults whose profile has it **approved**, with a **maximum weight** per profile (currently 5% of principal for Saver up to 20% for Max Yield, for every live strategy).
-- Approvals are set by the Granary Safe (2-of-3 multisig) through `GranaryFactory.setStrategyApproval` and are publicly readable on-chain.
+- Approvals are set by the GranaryTimelock owner through `GranaryFactory.setStrategyApproval`, scheduled publicly with a 48-hour delay, and are publicly readable on-chain.
 - A strategy only accepts calls from vaults registered with the factory, acting for themselves. No externally owned account can deposit into or withdraw from a strategy directly.
 - All token approvals a strategy grants are exact-amount and reset to zero after use.
 

@@ -1,1 +1,80 @@
-{"chainId":4663,"compiler":{"evmVersion":"shanghai","optimizerRuns":200,"solcVersion":"0.8.24"},"explorer":"https://robinhoodchain.blockscout.com","externals":{"USDG":{"address":"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168","decimals":6,"name":"Global Dollar","symbol":"USDG"},"WETH":{"address":"0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73","decimals":18,"name":"WETH","symbol":"WETH"},"morphoSteakhouseUsdgVault":{"address":"0xBeEff033F34C046626B8D0A041844C5d1A5409dd","asset":"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168","name":"Steakhouse USDG","symbol":"steakUSDG"},"stockTokensAllowlist":[{"address":"0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9","decimals":18,"name":"Apple • Robinhood Token","symbol":"AAPL"},{"address":"0x322F0929c4625eD5bAd873c95208D54E1c003b2d","decimals":18,"name":"Tesla • Robinhood Token","symbol":"TSLA"},{"address":"0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC","decimals":18,"name":"NVIDIA • Robinhood Token","symbol":"NVDA"},{"address":"0x117cc2133c37B721F49dE2A7a74833232B3B4C0C","decimals":18,"name":"SPDR S&P 500 ETF Trust • Robinhood Token","symbol":"SPY"}],"swapRouter02":{"address":"0xcaf681a66d020601342297493863e78c959e5cb2"},"uniswapV3PoolWethUsdgFee100":{"address":"0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca","fee":100,"token0":"0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73","token1":"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"}},"externalsVerifiedAtBlock":127482787,"granaryContracts":{},"network":"Robinhood Chain","rpc":"https://rpc.mainnet.chain.robinhood.com","status":"Not deployed. External addresses verified on chain at the block above. Granary contract addresses will be added only after deployment and verification."}
+{
+  "chainId": 4663,
+  "compiler": {
+    "evmVersion": "shanghai",
+    "optimizerRuns": 200,
+    "solcVersion": "0.8.24"
+  },
+  "explorer": "https://robinhoodchain.blockscout.com",
+  "externals": {
+    "USDG": {
+      "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "decimals": 6,
+      "name": "Global Dollar",
+      "symbol": "USDG"
+    },
+    "WETH": {
+      "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+      "decimals": 18,
+      "name": "WETH",
+      "symbol": "WETH"
+    },
+    "morphoSteakhouseUsdgVault": {
+      "address": "0xBeEff033F34C046626B8D0A041844C5d1A5409dd",
+      "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "name": "Steakhouse USDG",
+      "symbol": "steakUSDG"
+    },
+    "stockTokensAllowlist": [
+      {
+        "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+        "decimals": 18,
+        "name": "Apple \u2022 Robinhood Token",
+        "symbol": "AAPL"
+      },
+      {
+        "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+        "decimals": 18,
+        "name": "Tesla \u2022 Robinhood Token",
+        "symbol": "TSLA"
+      },
+      {
+        "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "decimals": 18,
+        "name": "NVIDIA \u2022 Robinhood Token",
+        "symbol": "NVDA"
+      },
+      {
+        "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+        "decimals": 18,
+        "name": "SPDR S&P 500 ETF Trust \u2022 Robinhood Token",
+        "symbol": "SPY"
+      }
+    ],
+    "swapRouter02": {
+      "address": "0xcaf681a66d020601342297493863e78c959e5cb2"
+    },
+    "uniswapV3PoolWethUsdgFee100": {
+      "address": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+      "fee": 100,
+      "token0": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+      "token1": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
+    }
+  },
+  "externalsVerifiedAtBlock": 127482787,
+  "granaryContracts": {
+    "GranaryFactory": "0xa807Ef740F2c578947473619a49d243EbE2D1cA2",
+    "SiloImpl": "0xd1F317dCE23Fc9C430Dc0039c2427EE8bb5Ab7E5",
+    "YieldReserve": "0xfd6Ca76A67C9cC3924a1e157b24fcB70AC0aa73d",
+    "TwapOracle": "0x4d828BD4a4c277f0d83e5E791c51867a9664870E",
+    "LendingStrategy": "0x7648e6843548eE5c29A0c8901A128563Bc656621",
+    "LiquidityStrategy": "0x15057c7F67D8063be7210a5C5b5a6Cf2f3f3FF03",
+    "AaveLendingStrategy": "0xc4b5357534af8aBD365a60C17AC53BF8bc2962Bc",
+    "SheafFactory": "0x32F74a4632b2AA98e683d3D28737cBDd163913Bd",
+    "SheafBasketImpl": "0x4948c56daA996F91aF8635AF083a4aDA6dB55358",
+    "GranaryTimelock": "0xd6a29EFCEc8f30F40153E95ca90FCeBF892818a5"
+  },
+  "network": "Robinhood Chain",
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "status": "Deployed on Robinhood Chain mainnet (4663). All Granary contracts verified on Sourcify (exact match). External addresses verified on chain at the block above."
+}
