@@ -133,12 +133,12 @@ export interface RiskProfile {
 
 /** Display names and one-line postures for the six profiles. Percentages are the per-strategy max weight. No return figures: yield is never guaranteed. */
 export const PROFILES: RiskProfile[] = [
-  { name: "Saver", description: "The most cautious posture, capital preservation comes first. Up to 5% of principal per strategy." },
-  { name: "Steady", description: "Cautious, with a little more room for approved strategies. Up to 8% of principal per strategy." },
-  { name: "Balanced", description: "Middle of the road, a mix of caution and growth. Up to 11% of principal per strategy." },
-  { name: "Growth", description: "Leans toward growth, accepting more strategy exposure. Up to 14% of principal per strategy." },
-  { name: "Bold", description: "High exposure to approved strategies, with correspondingly higher risk. Up to 17% of principal per strategy." },
-  { name: "Max Yield", description: "The highest risk posture, aimed at maximum strategy exposure. Up to 20% of principal per strategy." },
+  { name: "Saver", description: "Spreads deployment thinnest: up to 5% of principal in any single strategy." },
+  { name: "Steady", description: "Up to 8% of principal in any single strategy." },
+  { name: "Balanced", description: "Up to 11% of principal in any single strategy." },
+  { name: "Growth", description: "Up to 14% of principal in any single strategy." },
+  { name: "Bold", description: "Up to 17% of principal in any single strategy." },
+  { name: "Max Yield", description: "Up to 20% of principal in any single strategy." },
 ];
 
 export function profileLabel(profileId: number): string {

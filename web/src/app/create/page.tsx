@@ -110,12 +110,13 @@ export default function CreateVaultPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader section="Vaults" title="Create a Vault" mark="seedling">
-        Your vault, your keys. Pick a deposit asset and a risk profile. Profiles differ only in their approved
-        strategies and weight limits. Connect your wallet to see each profile&apos;s live weights.
+        Your vault, your keys. Pick a deposit asset and a profile. Profiles differ only in their approved
+        strategies and weight limits; every profile shares the same hard cap of 20% of principal deployed in
+        total. Connect your wallet to see each profile&apos;s live weights.
       </PageHeader>
 
       {!isConnected ? (
-        <ConnectPrompt narrow body="Connect to pick a deposit asset and a risk profile, see each profile's live weights, and open your Vault in one transaction." />
+        <ConnectPrompt narrow body="Connect to pick a deposit asset and a profile, see each profile's live weights, and open your Vault in one transaction." />
       ) : (
         <div className="card mt-6 p-6">
           <fieldset>
@@ -139,8 +140,8 @@ export default function CreateVaultPage() {
           </fieldset>
 
           <fieldset className="mt-6">
-            <legend className="label">Risk profile</legend>
-            <div className="space-y-2.5" role="radiogroup" aria-label="Risk profile">
+            <legend className="label">Profile</legend>
+            <div className="space-y-2.5" role="radiogroup" aria-label="Profile">
               {Array.from({ length: PROFILE_COUNT }, (_, index) => (
                 <ProfileCard
                   key={index}

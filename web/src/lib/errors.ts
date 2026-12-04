@@ -15,7 +15,7 @@ const FRIENDLY: Record<string, string> = {
     "Part of this Vault is deployed, so withdrawing that much would push the deployed share above the cap. Use Max for the amount you can take now, or Recall & withdraw to take everything.",
   ExceedsCap: "That would deploy more than the Vault's deploy cap.",
   ExceedsStrategyWeight: "That would exceed this profile's limit for the strategy.",
-  StrategyNotApproved: "This strategy is not approved for the Vault's risk profile.",
+  StrategyNotApproved: "This strategy is not approved for the Vault's profile.",
   ExceedsDeployed: "That is more than is deployed in this strategy.",
   NotNativeSilo: "This Vault holds a token, not native ETH.",
   ReserveNotSet: "The bonus reserve is not configured yet.",
@@ -23,7 +23,7 @@ const FRIENDLY: Record<string, string> = {
   ClaimTooEarly: "Your claim schedule does not allow a claim yet. Change it to Manual to claim now.",
   EthSendFailed: "Sending ETH to your wallet failed. If you use a smart-contract wallet, check that it accepts ETH.",
   AssetNotSupported: "This asset is not supported for new Vaults.",
-  InvalidProfile: "That risk profile does not exist.",
+  InvalidProfile: "That profile does not exist.",
   SafeERC20FailedOperation: "The token transfer failed. Check your balance and approval.",
 };
 

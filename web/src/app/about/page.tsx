@@ -112,7 +112,7 @@ export default function AboutPage() {
         {[
           "Only the depositor can deposit, withdraw or claim. Recalls always return funds to the Vault.",
           "Withdrawals, recalls, and yield claims can never be paused. The guardian can only pause new deposits and deployments.",
-          "The executor can deploy at most the deployment cap of your principal, and only into strategies approved for your risk profile.",
+          "At most 20% of your principal can ever be deployed, across all strategies combined. That cap is a compile-time constant in the factory code: nobody, including the team and the timelock, can raise it. Profiles only change how that 20% may be spread across strategies, never the total.",
           "Yield is credited only against reward tokens already funded into the reserve. Yield is never created from nothing.",
           "Indexes are fully backed and redeemable in kind. Prices never decide how many units you receive.",
           `The index mint fee is hard-capped at 0.50% in code${
@@ -221,7 +221,7 @@ export default function AboutPage() {
             {!health.lossesKnown
               ? "…"
               : health.lendingLoss
-                ? `${formatAmount(health.lendingLoss.total, 6)} USDG (${health.lendingLoss.events} event${health.lendingLoss.events === 1 ? "" : "s"})`
+                ? `${formatAmount(health.lendingLoss.total, 6)} USDG (${health.lendingLoss.events} event${health.lendingLoss.events === 1 ? "" : "s"}${health.provisionalSupported && health.lendingLoss.provisional > 0n ? `, of which ${formatAmount(health.lendingLoss.provisional, 6)} USDG provisional` : ""})`
                 : "None recorded"}
           </dd>
         </div>
@@ -231,7 +231,7 @@ export default function AboutPage() {
             {!health.lossesKnown
               ? "…"
               : health.layerBankLoss
-                ? `${formatAmount(health.layerBankLoss.total, 18)} ETH (${health.layerBankLoss.events} event${health.layerBankLoss.events === 1 ? "" : "s"})`
+                ? `${formatAmount(health.layerBankLoss.total, 18)} ETH (${health.layerBankLoss.events} event${health.layerBankLoss.events === 1 ? "" : "s"}${health.provisionalSupported && health.layerBankLoss.provisional > 0n ? `, of which ${formatAmount(health.layerBankLoss.provisional, 18)} ETH provisional` : ""})`
                 : "None recorded"}
           </dd>
         </div>
@@ -241,14 +241,17 @@ export default function AboutPage() {
             {!health.lossesKnown
               ? "…"
               : health.liquidityLoss
-                ? `${health.liquidityLoss.events} event${health.liquidityLoss.events === 1 ? "" : "s"}`
+                ? `${health.liquidityLoss.events} event${health.liquidityLoss.events === 1 ? "" : "s"}${health.provisionalSupported && health.liquidityLoss.provisional > 0n ? " (includes provisional losses)" : ""}`
                 : "None recorded"}
           </dd>
         </div>
       </dl>
       <p className="mt-2 text-xs text-muted">
         Realized losses are summed live from LossRealized events emitted by Vaults since the factory deployment. A
-        loss is booked only when a strategy returns less than the settled amount on recall.
+        loss is booked only when a strategy returns less than the settled amount on recall.{" "}
+        {health.provisionalSupported
+          ? "A loss marked provisional was booked while the strategy still held value for the Vault; that value can return as earnings on a later recall. Provisional amounts are part of the realized total, not subtracted from it."
+          : "Provisional loss labeling is n/a in this version: the current contracts do not emit it, so no provisional figure is shown rather than a misleading zero."}
       </p>
 
       <h2 id="contracts" className="mt-12 font-display text-2xl font-semibold">Contracts</h2>

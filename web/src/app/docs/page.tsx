@@ -7,7 +7,7 @@ import { addresses, externalAddresses } from "@/lib/config";
 export const metadata: Metadata = {
   title: "Docs",
   description:
-    "How Granary vaults, strategies, and indexes work on Robinhood Chain: the 20% rule, risk profiles, yield, fees, contracts, and security model.",
+    "How Granary vaults, strategies, and indexes work on Robinhood Chain: the 20% rule, profiles, yield, fees, contracts, and security model.",
 };
 
 const AAVE_STRATEGY = externalAddresses.aaveStrategy;
@@ -140,16 +140,16 @@ export default function DocsPage() {
         withdraw to any wallet, cannot change your profile, and cannot touch the 80% that stays idle.
       </P>
 
-      <H2 id="vaults">Vaults and risk profiles</H2>
+      <H2 id="vaults">Vaults and profiles</H2>
       <P>
-        To create a vault: connect your wallet, go to Create, pick an asset (ETH or USDG) and a risk profile
+        To create a vault: connect your wallet, go to Create, pick an asset (ETH or USDG) and a profile
         (Saver, Steady, Balanced, Growth, Bold, or Max Yield) and confirm. You can create multiple vaults with
         different assets or profiles.
       </P>
       <P>
         Every profile is bound by the same hard rules: at most 20% of principal deployed in total, a maximum
         weight per strategy that rises with the profile (5% for Saver up to 20% for Max Yield), and only strategies
-        approved for your profile can receive funds. Approvals
+        approved for your profile can receive funds. Profiles set how the 20% may be spread across strategies; they do not change the 20% total. Approvals
         are visible on-chain. Deposit at any time (minimums apply: 0.005 ETH or 10 USDG); withdraw free funds at any time. There are no lockups
         and no withdrawal queues.
       </P>
