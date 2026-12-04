@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme: logo cream (#F6EFE1) field, logo loam (#2A1D16) ink */
+  --bg: 246 239 225;
+  --fg: 42 29 22;
+  --card: 255 251 240;
+  --muted: 117 97 82;
+  --line: 228 214 188;
+  --glow-a: 232 200 114; /* wheat */
+  --glow-b: 162 62 47; /* barn */
+  color-scheme: light;
+}
+
+/* Dark theme: logo loam (#2A1D16) field, logo cream (#F6EFE1) ink.
+   Applied by the "dark" class on <html> (theme toggle / stored choice),
+   or by the device setting when no class choice has been made. */
+:root.dark {
+  --bg: 42 29 22;
+  --fg: 246 239 225;
+  --card: 58 42 30;
+  --muted: 196 180 158;
+  --line: 92 70 52;
+  --glow-a: 232 200 114;
+  --glow-b: 162 62 47;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: 42 29 22;
+    --fg: 246 239 225;
+    --card: 58 42 30;
+    --muted: 196 180 158;
+    --line: 92 70 52;
+    --glow-a: 232 200 114;
+    --glow-b: 162 62 47;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    min-height: 100vh;
+    /* Plain paper. A very faint grain keeps large flat areas from looking digital. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(232 200 114 / 0.55);
+    color: rgb(42 29 22);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-wheat ring-offset-2 ring-offset-bg;
+  }
+
+  /* Site header (top level only) reads like the eave of the barn: a frosted band with a double rule. */
+  body > header,
+  body > div > header {
+    @apply border-b border-line bg-bg;
+  }
+
+  body > footer,
+  body > div > footer {
+    @apply border-t border-line text-muted;
+  }
+
+  /* Tabular figures so live numbers do not jitter while they load. */
+  .font-mono,
+  code,
+  kbd,
+  samp {
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-color: rgb(var(--muted) / 0.45) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Card: a plain bordered panel. */
+  .card {
+    @apply rounded-lg border border-line bg-card;
+    transition: border-color 150ms ease;
+  }
+
+  a.card:hover,
+  button.card:hover {
+    @apply border-fg/30;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+
+  .btn-primary {
+    @apply btn bg-barn text-oat hover:bg-barn-600;
+  }
+
+  .btn-secondary {
+    @apply btn border border-fg/25 bg-transparent text-fg hover:border-fg/60;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line bg-bg px-3 py-2.5 text-sm text-fg placeholder:text-muted focus:border-wheat focus:outline-none;
+    transition: border-color 150ms ease;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded border border-line bg-bg px-2 py-0.5 text-xs font-medium text-fg;
+  }
+
+  /* Small section label: plain text, no shouting. */
+  .eyebrow {
+    @apply text-sm font-medium text-muted;
+  }
+}
+
+/* Pen-and-ink drawings (components/Sketches.tsx): lines ink themselves in, washes of colour follow. */
+@layer components {
+  .sketch .ink {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .sketch .ink-fill {
+    opacity: 0;
+  }
+
+  .sketch.is-drawn .ink {
+    animation: ink-draw 1.3s cubic-bezier(0.55, 0.1, 0.3, 1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+
+  .sketch.is-drawn .ink-fill {
+    animation: ink-wash 0.9s ease-out forwards;
+    animation-delay: calc(var(--d, 0s) + 0.5s);
+  }
+
+  .sun-turn {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sun-turn 140s linear infinite;
+  }
+
+  .cloud-drift {
+    animation: cloud-drift 46s ease-in-out infinite alternate;
+  }
+
+  .key-swing {
+    transform-origin: 150px 96px;
+    animation: key-swing 5s ease-in-out infinite;
+  }
+
+  .bird-drift {
+    animation: bird-drift 30s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ink-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ink-wash {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sun-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-18px);
+  }
+  to {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes bird-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-30px, -12px);
+  }
+  100% {
+    transform: translate(-64px, 4px);
+  }
+}
+
+@keyframes key-swing {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}

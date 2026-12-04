@@ -52,6 +52,7 @@ All contracts are verified on Sourcify (exact match). External addresses
 - `script/` — deployment scripts
 - `docs/` — protocol documentation
 - `deployments/` — external address book
+- `web/` — the web app (Next.js), live at https://www.usegranary.app
 
 ## Build and test
 
