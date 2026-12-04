@@ -57,7 +57,7 @@ There is no funded reward pool yet, and this page will not pretend otherwise.
 - Valid reports in scope receive public credit in this repository (hall of
   fame) with the reporter's consent.
 - **Retroactive payout commitment:** once the bounty fund is funded to the
-  program's minimum target of **$50,000**, valid reports submitted during
+  program's minimum target of **$15,000**, valid reports submitted during
   Phase 0 will be paid retroactively at the severity rates in force when
   the funded program launches. Reports are timestamped on receipt so the
   order and eligibility are not in dispute.

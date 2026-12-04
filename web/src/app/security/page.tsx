@@ -21,7 +21,7 @@ export default function SecurityPage() {
           </li>
           <li>
             <strong className="text-fg">Retroactive payout commitment:</strong> once the bounty fund is funded to
-            the program&apos;s minimum target of $50,000, valid reports submitted during Phase 0 will be paid
+            the program&apos;s minimum target of $15,000, valid reports submitted during Phase 0 will be paid
             retroactively at the severity rates in force when the funded program launches. Reports are timestamped
             on receipt, so order and eligibility are not in dispute.
           </li>
