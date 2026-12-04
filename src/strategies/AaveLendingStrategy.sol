@@ -170,6 +170,10 @@ contract AaveLendingStrategy is IStrategy, ReentrancyGuard {
         uint256 siloBefore = token.balanceOf(silo);
         uint256 scaledBefore = aToken.scaledBalanceOf(address(this));
         pool.withdraw(assetToken, amount, silo);
+        // The burned scaled amount is only known once the Pool withdraw
+        // returns, so this debit must follow the external call. Reentry
+        // during the withdraw is blocked by the nonReentrant guard on
+        // every public entry point.
         uint256 scaledBurned = scaledBefore - aToken.scaledBalanceOf(address(this));
         scaledPerSilo[silo] -= scaledBurned;
         returned = token.balanceOf(silo) - siloBefore;

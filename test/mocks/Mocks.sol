@@ -133,6 +133,289 @@ contract MockStrategy is IStrategy {
     }
 }
 
+/// @notice Strategy mock that tries to reenter the Silo during withdrawals.
+contract ReentrantStrategy is IStrategy {
+    using SafeERC20 for IERC20;
+
+    address public immutable assetToken;
+    mapping(address silo => uint256 amount) public balances;
+    bytes public payload;
+    bool public armed;
+    bool public reentrySucceeded;
+
+    error NotSiloCaller();
+    error NotRegisteredSilo();
+
+    constructor(address asset_) {
+        assetToken = asset_;
+    }
+
+    function arm(bytes calldata payload_) external {
+        payload = payload_;
+        armed = true;
+        reentrySucceeded = false;
+    }
+
+    function asset() external view returns (address) {
+        return assetToken;
+    }
+
+    function deposit(address silo, uint256 amount) external returns (uint256 accepted) {
+        _checkSilo(silo);
+        IERC20 token = IERC20(assetToken);
+        uint256 balanceBefore = token.balanceOf(address(this));
+        token.safeTransferFrom(silo, address(this), amount);
+        accepted = token.balanceOf(address(this)) - balanceBefore;
+        balances[silo] += accepted;
+    }
+
+    function withdraw(address silo, uint256 amount) external returns (uint256 returned) {
+        _checkSilo(silo);
+        _tryReenter(silo);
+        uint256 toReturn = amount > balances[silo] ? balances[silo] : amount;
+        balances[silo] -= toReturn;
+        IERC20(assetToken).safeTransfer(silo, toReturn);
+        return toReturn;
+    }
+
+    function withdrawAll(address silo) external returns (uint256 returned) {
+        _checkSilo(silo);
+        _tryReenter(silo);
+        returned = balances[silo];
+        balances[silo] = 0;
+        if (returned > 0) {
+            IERC20(assetToken).safeTransfer(silo, returned);
+        }
+    }
+
+    function balanceOf(address silo) external view returns (uint256) {
+        return balances[silo];
+    }
+
+    function _tryReenter(address silo) internal {
+        if (armed) {
+            armed = false;
+            (bool success,) = silo.call(payload);
+            reentrySucceeded = success;
+        }
+    }
+
+    function _checkSilo(address silo) internal view {
+        if (msg.sender != silo) revert NotSiloCaller();
+        address factory = ISilo(silo).factory();
+        if (factory == address(0) || !IGranaryFactory(factory).isSilo(silo)) revert NotRegisteredSilo();
+    }
+}
+
+/// @notice Strategy mock that can report a different amount than it sends.
+contract LyingStrategy is IStrategy {
+    using SafeERC20 for IERC20;
+
+    address public immutable assetToken;
+    uint256 public sendBps = 10_000;
+    uint256 public reportBps = 10_000;
+    mapping(address silo => uint256 amount) public balances;
+
+    error NotSiloCaller();
+    error NotRegisteredSilo();
+
+    constructor(address asset_) {
+        assetToken = asset_;
+    }
+
+    function setBehavior(uint256 sendBps_, uint256 reportBps_) external {
+        sendBps = sendBps_;
+        reportBps = reportBps_;
+    }
+
+    function asset() external view returns (address) {
+        return assetToken;
+    }
+
+    function deposit(address silo, uint256 amount) external returns (uint256 accepted) {
+        _checkSilo(silo);
+        IERC20 token = IERC20(assetToken);
+        uint256 balanceBefore = token.balanceOf(address(this));
+        token.safeTransferFrom(silo, address(this), amount);
+        accepted = token.balanceOf(address(this)) - balanceBefore;
+        balances[silo] += accepted;
+    }
+
+    function withdraw(address silo, uint256 amount) external returns (uint256 reported) {
+        _checkSilo(silo);
+        uint256 toReturn = amount > balances[silo] ? balances[silo] : amount;
+        balances[silo] -= toReturn;
+        reported = _sendAndReport(silo, toReturn);
+    }
+
+    function withdrawAll(address silo) external returns (uint256 reported) {
+        _checkSilo(silo);
+        uint256 toReturn = balances[silo];
+        balances[silo] = 0;
+        reported = _sendAndReport(silo, toReturn);
+    }
+
+    function balanceOf(address silo) external view returns (uint256) {
+        return balances[silo];
+    }
+
+    function _sendAndReport(address silo, uint256 toReturn) internal returns (uint256 reported) {
+        uint256 sent = (toReturn * sendBps) / 10_000;
+        if (sent > 0) {
+            IERC20(assetToken).safeTransfer(silo, sent);
+        }
+        reported = (toReturn * reportBps) / 10_000;
+    }
+
+    function _checkSilo(address silo) internal view {
+        if (msg.sender != silo) revert NotSiloCaller();
+        address factory = ISilo(silo).factory();
+        if (factory == address(0) || !IGranaryFactory(factory).isSilo(silo)) revert NotRegisteredSilo();
+    }
+}
+
+/// @notice Strategy mock whose exits or balance reads can be made to revert.
+contract RevertingStrategy is IStrategy {
+    using SafeERC20 for IERC20;
+
+    address public immutable assetToken;
+    bool public revertOnExit;
+    bool public revertOnBalanceOf;
+    mapping(address silo => uint256 amount) public balances;
+
+    error NotSiloCaller();
+    error NotRegisteredSilo();
+    error ExitBroken();
+
+    constructor(address asset_) {
+        assetToken = asset_;
+    }
+
+    function setRevertOnExit(bool revertOnExit_) external {
+        revertOnExit = revertOnExit_;
+    }
+
+    function setRevertOnBalanceOf(bool revertOnBalanceOf_) external {
+        revertOnBalanceOf = revertOnBalanceOf_;
+    }
+
+    function asset() external view returns (address) {
+        return assetToken;
+    }
+
+    function deposit(address silo, uint256 amount) external returns (uint256 accepted) {
+        _checkSilo(silo);
+        IERC20 token = IERC20(assetToken);
+        uint256 balanceBefore = token.balanceOf(address(this));
+        token.safeTransferFrom(silo, address(this), amount);
+        accepted = token.balanceOf(address(this)) - balanceBefore;
+        balances[silo] += accepted;
+    }
+
+    function withdraw(address silo, uint256 amount) external returns (uint256 returned) {
+        _checkSilo(silo);
+        if (revertOnExit) revert ExitBroken();
+        uint256 toReturn = amount > balances[silo] ? balances[silo] : amount;
+        balances[silo] -= toReturn;
+        IERC20(assetToken).safeTransfer(silo, toReturn);
+        return toReturn;
+    }
+
+    function withdrawAll(address silo) external returns (uint256 returned) {
+        _checkSilo(silo);
+        if (revertOnExit) revert ExitBroken();
+        returned = balances[silo];
+        balances[silo] = 0;
+        if (returned > 0) {
+            IERC20(assetToken).safeTransfer(silo, returned);
+        }
+    }
+
+    function balanceOf(address silo) external view returns (uint256) {
+        if (revertOnBalanceOf) revert ExitBroken();
+        return balances[silo];
+    }
+
+    function _checkSilo(address silo) internal view {
+        if (msg.sender != silo) revert NotSiloCaller();
+        address factory = ISilo(silo).factory();
+        if (factory == address(0) || !IGranaryFactory(factory).isSilo(silo)) revert NotRegisteredSilo();
+    }
+}
+
+/// @notice Strategy mock that returns a configured fraction on exit and keeps
+///         the rest as a residual balance (like unswapped exit proceeds).
+/// @dev Unlike MockStrategy, the unreturned part stays in `balances`, so
+///      `balanceOf` keeps reporting it after a full exit. `balanceOf` can be
+///      made to revert to prove recall paths tolerate a broken read.
+contract ResidualStrategy is IStrategy {
+    using SafeERC20 for IERC20;
+
+    address public immutable assetToken;
+    uint256 public sendBps = 10_000;
+    bool public revertOnBalanceOf;
+    mapping(address silo => uint256 amount) public balances;
+
+    error NotSiloCaller();
+    error NotRegisteredSilo();
+    error BalanceBroken();
+
+    constructor(address asset_) {
+        assetToken = asset_;
+    }
+
+    function setSendBps(uint256 sendBps_) external {
+        sendBps = sendBps_;
+    }
+
+    function setRevertOnBalanceOf(bool revertOnBalanceOf_) external {
+        revertOnBalanceOf = revertOnBalanceOf_;
+    }
+
+    function asset() external view returns (address) {
+        return assetToken;
+    }
+
+    function deposit(address silo, uint256 amount) external returns (uint256 accepted) {
+        _checkSilo(silo);
+        IERC20 token = IERC20(assetToken);
+        uint256 balanceBefore = token.balanceOf(address(this));
+        token.safeTransferFrom(silo, address(this), amount);
+        accepted = token.balanceOf(address(this)) - balanceBefore;
+        balances[silo] += accepted;
+    }
+
+    function withdraw(address silo, uint256 amount) external returns (uint256 returned) {
+        _checkSilo(silo);
+        uint256 toReturn = amount > balances[silo] ? balances[silo] : amount;
+        returned = (toReturn * sendBps) / 10_000;
+        balances[silo] -= returned;
+        if (returned > 0) {
+            IERC20(assetToken).safeTransfer(silo, returned);
+        }
+    }
+
+    function withdrawAll(address silo) external returns (uint256 returned) {
+        _checkSilo(silo);
+        returned = (balances[silo] * sendBps) / 10_000;
+        balances[silo] -= returned;
+        if (returned > 0) {
+            IERC20(assetToken).safeTransfer(silo, returned);
+        }
+    }
+
+    function balanceOf(address silo) external view returns (uint256) {
+        if (revertOnBalanceOf) revert BalanceBroken();
+        return balances[silo];
+    }
+
+    function _checkSilo(address silo) internal view {
+        if (msg.sender != silo) revert NotSiloCaller();
+        address factory = ISilo(silo).factory();
+        if (factory == address(0) || !IGranaryFactory(factory).isSilo(silo)) revert NotRegisteredSilo();
+    }
+}
+
 /// @notice Uniswap V3 pool mock with settable spot and TWAP ticks.
 contract MockPool {
     address public token0;
@@ -410,6 +693,90 @@ contract ReentrantToken is ERC20 {
             (bool success,) = target.call(payload);
             reentrySucceeded = success;
         }
+    }
+}
+
+/// @notice ERC20 mock whose `transfer` return behavior can be switched per test.
+/// @dev `transferFrom` always behaves like a standard ERC20 so baskets can be
+///      bundled in any mode. Only `transfer` (the payout path used by
+///      SheafBasket._tryTransfer) changes behavior: no returndata
+///      (USDT-style), a false return, malformed short returndata, or a revert.
+contract WeirdReturnToken {
+    enum TransferMode {
+        Normal,
+        NoReturn,
+        FalseReturn,
+        Malformed,
+        Revert
+    }
+
+    string public name = "Weird Return Token";
+    string public symbol = "WEIRD";
+    uint8 public constant decimals = 18;
+    uint256 public totalSupply;
+    TransferMode public mode;
+
+    mapping(address account => uint256 balance) public balanceOf;
+    mapping(address owner => mapping(address spender => uint256 amount)) public allowance;
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    error InsufficientBalance();
+    error InsufficientAllowance();
+    error TransferReverted();
+
+    function setMode(TransferMode mode_) external {
+        mode = mode_;
+    }
+
+    function mint(address to, uint256 amount) external {
+        totalSupply += amount;
+        balanceOf[to] += amount;
+        emit Transfer(address(0), to, amount);
+    }
+
+    function approve(address spender, uint256 amount) external returns (bool) {
+        allowance[msg.sender][spender] = amount;
+        emit Approval(msg.sender, spender, amount);
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 amount) external returns (bool) {
+        uint256 allowed = allowance[from][msg.sender];
+        if (allowed != type(uint256).max) {
+            if (allowed < amount) revert InsufficientAllowance();
+            allowance[from][msg.sender] = allowed - amount;
+        }
+        _move(from, to, amount);
+        return true;
+    }
+
+    function transfer(address to, uint256 amount) external returns (bool) {
+        if (mode == TransferMode.Revert) revert TransferReverted();
+        if (mode == TransferMode.FalseReturn) return false;
+        if (mode == TransferMode.Malformed) {
+            // Returns 16 bytes of returndata instead of a 32-byte bool.
+            assembly {
+                mstore(0, 1)
+                return(0, 16)
+            }
+        }
+        _move(msg.sender, to, amount);
+        if (mode == TransferMode.NoReturn) {
+            // USDT-style: the transfer happened but nothing is returned.
+            assembly {
+                return(0, 0)
+            }
+        }
+        return true;
+    }
+
+    function _move(address from, address to, uint256 amount) internal {
+        if (balanceOf[from] < amount) revert InsufficientBalance();
+        balanceOf[from] -= amount;
+        balanceOf[to] += amount;
+        emit Transfer(from, to, amount);
     }
 }
 

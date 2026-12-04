@@ -106,6 +106,23 @@ contract Silo is Initializable, ReentrancyGuard {
     /// @param loss The shortfall deducted from principal.
     event LossRealized(address indexed strategy, uint256 loss);
 
+    /// @notice Emitted alongside LossRealized when the strategy still holds residual value for this Silo.
+    /// @dev The loss amount is identical to the LossRealized amount: the loss
+    ///      booking itself is unchanged and is never reduced by this label.
+    ///      This event only marks the loss as provisional because the strategy
+    ///      still reports value for this Silo after the recall (for example
+    ///      WETH proceeds an exit could not swap yet), which is recovered as
+    ///      earnings on a later recall. UIs should show such a loss as
+    ///      temporary until the residual is recovered or finally settled.
+    /// @param strategy The strategy that returned less than settled.
+    /// @param loss The shortfall deducted from principal (same as LossRealized).
+    /// @param residualValue The value the strategy still reports for this Silo.
+    event LossProvisional(address indexed strategy, uint256 loss, uint256 residualValue);
+
+    /// @notice Emitted when recallAll skips a strategy whose exit call failed.
+    /// @param strategy The strategy that could not be recalled.
+    event RecallSkipped(address indexed strategy);
+
     /// @notice Emitted when yield is credited from the reserve.
     /// @param amount The amount credited.
     event YieldCredited(uint256 amount);
@@ -162,6 +179,12 @@ contract Silo is Initializable, ReentrancyGuard {
 
     /// @notice Thrown when a strategy accepts a different amount than requested.
     error StrategyAcceptedMismatch();
+
+    /// @notice Thrown when a strategy reports a returned amount that differs from what it actually sent.
+    error StrategyReturnMismatch();
+
+    /// @notice Thrown when a self-call-only function is called by another account.
+    error NotSelf();
 
     /// @notice Thrown when a recall exceeds the amount deployed to a strategy.
     error ExceedsDeployed();
@@ -307,18 +330,43 @@ contract Silo is Initializable, ReentrancyGuard {
         _recall(strategy, amount, false);
     }
 
+    /// @notice Recalls all capital from one strategy. Owner or executor. Never pausable.
+    /// @dev Full exit for a single strategy, including any residual value the
+    ///      strategy still reports after the recorded position is settled.
+    /// @param strategy The strategy to exit fully.
+    function recallAllFrom(address strategy) external nonReentrant {
+        _onlyOwnerOrExecutor();
+        if (strategy == address(0)) revert ZeroAddress();
+        _recall(strategy, 0, true);
+    }
+
     /// @notice Recalls all capital from every strategy. Owner only. Never pausable.
     /// @dev Also calls strategies whose recorded position is fully settled but which
     ///      still report residual value (e.g. leftover proceeds inside a strategy),
     ///      so residual funds stay claimable and are booked as earnings on return.
+    ///      Each strategy is exited through a self-call inside try/catch, so one
+    ///      failing strategy emits RecallSkipped and never blocks the rest.
     function recallAll() external nonReentrant {
         _onlyOwner();
         uint256 count = strategiesUsed.length;
         for (uint256 i = 0; i < count; i++) {
             address strategy = strategiesUsed[i];
-            if (deployedPerStrategy[strategy] > 0 || IStrategy(strategy).balanceOf(address(this)) > 0) {
-                _recall(strategy, 0, true);
+            // slither-disable-next-line calls-loop
+            try this.recallOneExternal(strategy) {} catch {
+                emit RecallSkipped(strategy);
             }
+        }
+    }
+
+    /// @notice Self-call target used by recallAll to isolate one strategy exit.
+    /// @dev Callable only by this Silo itself, while recallAll holds the
+    ///      reentrancy guard. A revert inside this frame rolls back only this
+    ///      strategy's accounting, leaving the remaining exits untouched.
+    /// @param strategy The strategy to exit fully.
+    function recallOneExternal(address strategy) external {
+        if (msg.sender != address(this)) revert NotSelf();
+        if (deployedPerStrategy[strategy] > 0 || IStrategy(strategy).balanceOf(address(this)) > 0) {
+            _recall(strategy, 0, true);
         }
     }
 
@@ -384,6 +432,19 @@ contract Silo is Initializable, ReentrancyGuard {
         return strategiesUsed.length;
     }
 
+    /// @notice Returns residual value a strategy still holds for this Silo after a full exit.
+    /// @dev Zero while any amount is still recorded as deployed to the
+    ///      strategy, and zero when the strategy balance read fails. UIs can
+    ///      use this to label a booked loss as provisional while the residual
+    ///      is still recoverable through a later recall. This view never
+    ///      changes accounting; LossRealized amounts are never adjusted.
+    /// @param strategy The strategy to query.
+    /// @return The residual value, in asset terms.
+    function residualValue(address strategy) external view returns (uint256) {
+        if (deployedPerStrategy[strategy] != 0) return 0;
+        return _strategyBalance(strategy);
+    }
+
     /// @notice Records a deposit after the funds have arrived.
     /// @param received The amount actually received.
     function _recordDeposit(uint256 received) internal {
@@ -406,28 +467,35 @@ contract Silo is Initializable, ReentrancyGuard {
         emit Withdrawn(amount);
     }
 
+    // Slither `reentrancy-balance` flags the balance read before the strategy
+    // call in _recall. Accepted false positive; see KNOWN-ISSUES.md.
+    // slither-disable-start reentrancy-balance
     /// @notice Recalls from one strategy and applies the accounting.
-    /// @dev The returned amount is measured by balance difference. Any excess
+    /// @dev Checks-effects-interactions: the settled amount leaves `deployed`
+    ///      before the external strategy call, so the books are already
+    ///      consistent while control is outside this contract (every entry
+    ///      point is also nonReentrant). The returned amount is measured by
+    ///      balance difference and must match the amount the strategy reports,
+    ///      so a strategy can never silently keep part of a recall. Any excess
     ///      over the amount deployed to the strategy is folded into principal.
     /// @param strategy The strategy to recall from.
     /// @param amount The amount requested. Ignored when all is true.
     /// @param all True to withdraw the full strategy balance.
     function _recall(address strategy, uint256 amount, bool all) internal {
-        uint256 balanceBefore = IERC20(asset).balanceOf(address(this));
-        if (all) {
-            IStrategy(strategy).withdrawAll(address(this));
-        } else {
-            IStrategy(strategy).withdraw(address(this), amount);
-        }
-        uint256 returned = IERC20(asset).balanceOf(address(this)) - balanceBefore;
-
         // The principal this call settles: `amount` for recall(), or the whole recorded
-        // position for recallAll(). Exactly the settled amount leaves `deployed`,
-        // whatever the strategy actually returned.
+        // position for a full exit. Exactly the settled amount leaves `deployed`,
+        // whatever the strategy actually returns.
         uint256 deployedHere = deployedPerStrategy[strategy];
         uint256 settled = all ? deployedHere : amount;
         deployedPerStrategy[strategy] = deployedHere - settled;
         deployed -= settled;
+
+        uint256 balanceBefore = IERC20(asset).balanceOf(address(this));
+        uint256 reported = all
+            ? IStrategy(strategy).withdrawAll(address(this))
+            : IStrategy(strategy).withdraw(address(this), amount);
+        uint256 returned = IERC20(asset).balanceOf(address(this)) - balanceBefore;
+        if (reported != returned) revert StrategyReturnMismatch();
 
         if (returned > settled) {
             uint256 earnings = returned - settled;
@@ -440,9 +508,30 @@ contract Silo is Initializable, ReentrancyGuard {
             principal -= loss;
             IGranaryFactory(factory).recordWithdraw(asset, loss);
             emit LossRealized(strategy, loss);
+            // Label only: when the strategy still reports value for this
+            // Silo, the booked loss may be recovered as earnings on a later
+            // recall. The LossRealized amount above is never reduced.
+            uint256 residual = _strategyBalance(strategy);
+            if (residual > 0) {
+                emit LossProvisional(strategy, loss, residual);
+            }
         }
 
         emit Recalled(strategy, returned);
+    }
+    // slither-disable-end reentrancy-balance
+
+    /// @notice Returns the value a strategy reports for this Silo, or zero when the read fails.
+    /// @dev A reverting or misbehaving balanceOf must never break a recall, so
+    ///      the read is isolated and any failure is treated as no residual.
+    /// @param strategy The strategy to query.
+    /// @return The reported balance, or zero on failure.
+    function _strategyBalance(address strategy) internal view returns (uint256) {
+        try IStrategy(strategy).balanceOf(address(this)) returns (uint256 balance) {
+            return balance;
+        } catch {
+            return 0;
+        }
     }
 
     /// @notice Reverts unless the caller is the owner.

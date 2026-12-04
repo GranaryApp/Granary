@@ -318,6 +318,13 @@ contract SheafBasket is Initializable, ReentrancyGuard {
     }
 
     /// @notice Tries to transfer a constituent token without reverting on failure.
+    /// @dev Success means the call succeeded and the token either returned
+    ///      nothing (USDT-style) or returned the boolean true. A failed call,
+    ///      a false return, or malformed returndata (anything that is neither
+    ///      empty nor a 32-byte true) all count as failure, never as a revert,
+    ///      so one non-standard token cannot break the failure isolation of
+    ///      unbundle for the other constituents. This function exists for that
+    ///      isolation; it must not assume standard bool returndata.
     /// @param token The token to transfer.
     /// @param to The recipient.
     /// @param amount The amount to transfer.
@@ -327,7 +334,12 @@ contract SheafBasket is Initializable, ReentrancyGuard {
             token.call(abi.encodeWithSelector(IERC20.transfer.selector, to, amount));
         if (!success) return false;
         if (returndata.length == 0) return true;
-        return abi.decode(returndata, (bool));
+        if (returndata.length < 32) return false;
+        uint256 word;
+        assembly {
+            word := mload(add(returndata, 32))
+        }
+        return word == 1;
     }
 
     /// @notice Moves basket units between accounts.

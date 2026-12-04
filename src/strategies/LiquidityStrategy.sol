@@ -132,7 +132,11 @@ contract LiquidityStrategy is IStrategy, ReentrancyGuard {
     /// @notice The maximum slippage tolerated on swaps and mints, in basis points.
     uint16 public immutable maxSlippageBps;
 
-    /// @notice The maximum amount that may be swapped or minted per window.
+    /// @notice The maximum value, denominated in USDG, that may be swapped or minted per window.
+    /// @dev Deposits already arrive in USDG. Exit swaps convert their WETH
+    ///      amount to USDG value at the spot estimate before consuming the
+    ///      cap, so both directions measure against the same unit and the cap
+    ///      cannot be bypassed by mixing 6-decimal USDG with 18-decimal wei.
     uint256 public immutable volumeCapPerWindow;
 
     /// @notice The position identifier per Silo. Zero means no position yet.
@@ -147,7 +151,7 @@ contract LiquidityStrategy is IStrategy, ReentrancyGuard {
     /// @notice The start timestamp of the current volume window.
     uint256 public windowStart;
 
-    /// @notice The volume consumed in the current window.
+    /// @notice The volume consumed in the current window, denominated in USDG value.
     uint256 public windowVolume;
 
     /// @notice Emitted when a Silo deposits into the strategy.
@@ -202,7 +206,7 @@ contract LiquidityStrategy is IStrategy, ReentrancyGuard {
     /// @param tickUpper_ The upper tick of every position.
     /// @param maxDeviationTicks_ The maximum spot deviation from the TWAP, in ticks.
     /// @param maxSlippageBps_ The maximum slippage in basis points.
-    /// @param volumeCapPerWindow_ The maximum swapped or minted amount per window.
+    /// @param volumeCapPerWindow_ The maximum swapped or minted value per window, denominated in USDG.
     constructor(
         address usdg_,
         address weth_,
@@ -384,7 +388,12 @@ contract LiquidityStrategy is IStrategy, ReentrancyGuard {
         uint256 wethToSwap = wethProceeds + leftoverWethPerSilo[silo];
         uint256 usdgFromSwap = 0;
         if (wethToSwap > 0 && _twapFresh()) {
-            if (_tryConsumeVolume(wethToSwap)) {
+            // The cap is denominated in USDG value, so the WETH amount is
+            // converted at the same spot estimate used for slippage minimums
+            // before it is compared against the cap. A zero estimate (no
+            // usable price) keeps the WETH as leftover instead of swapping.
+            uint256 wethValue = _usdgValueOfWeth(wethToSwap);
+            if (wethValue > 0 && _tryConsumeVolume(wethValue)) {
                 usdgFromSwap = _swap(weth, assetToken, wethToSwap);
                 leftoverWethPerSilo[silo] = 0;
             } else {
@@ -451,6 +460,9 @@ contract LiquidityStrategy is IStrategy, ReentrancyGuard {
         params.recipient = address(this);
         params.deadline = block.timestamp + DEADLINE_WINDOW;
         (uint256 newTokenId,, uint256 amount0, uint256 amount1) = positionManager.mint(params);
+        // The token id only exists once the mint returns, so this assignment
+        // must follow the external call. Reentry during the mint is blocked
+        // by the nonReentrant guard on every public entry point.
         tokenIdPerSilo[silo] = newTokenId;
         return (amount0, amount1);
     }
@@ -583,14 +595,23 @@ contract LiquidityStrategy is IStrategy, ReentrancyGuard {
         return withinTolerance && !stale;
     }
 
+    /// @notice Returns the USDG value of a WETH amount at the current spot price.
+    /// @dev Uses the same spot estimate that derives the slippage minimums, so
+    ///      the volume cap measures deposits and exit swaps in one unit.
+    /// @param wethAmount The WETH amount in wei.
+    /// @return The estimated USDG value.
+    function _usdgValueOfWeth(uint256 wethAmount) internal view returns (uint256) {
+        return _estimateOut(weth, wethAmount);
+    }
+
     /// @notice Consumes volume from the current window, reverting past the cap.
-    /// @param amount The amount to consume.
+    /// @param amount The USDG-denominated value to consume.
     function _consumeVolume(uint256 amount) internal {
         if (!_tryConsumeVolume(amount)) revert VolumeCapExceeded();
     }
 
     /// @notice Tries to consume volume from the current window.
-    /// @param amount The amount to consume.
+    /// @param amount The USDG-denominated value to consume.
     /// @return True when the volume was consumed.
     function _tryConsumeVolume(uint256 amount) internal returns (bool) {
         if (block.timestamp >= windowStart + VOLUME_WINDOW) {
