@@ -53,6 +53,9 @@ your research:
 
 The bounty program is currently in **Phase 0: recognition only, no payout**.
 There is no funded reward pool yet, and this page will not pretend otherwise.
+**Bounty Safe: not deployed yet. Funded: $0.** No money has been set aside;
+the Safe address and the funding transaction will be published here before any
+payout is promised.
 
 - Valid reports in scope receive public credit in this repository (hall of
   fame) with the reporter's consent.

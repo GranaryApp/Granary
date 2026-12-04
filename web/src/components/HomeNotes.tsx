@@ -15,9 +15,10 @@ import { useProtocolHealth } from "@/hooks/useProtocolHealth";
 export function RealisticYieldNote({ className = "mt-3" }: { className?: string }) {
   return (
     <p className={`${className} text-xs text-muted`}>
-      Strategy rates are what the underlying market pays. A Vault earns that rate only on the share it deploys: 5% to
-      20% of principal depending on the profile, so a realistic Vault APY is about one twentieth to one fifth of the
-      rates above. The rest stays idle and always withdrawable.
+      Strategy rates are what the underlying market pays. A Vault earns that rate only on the share it deploys: up to
+      20% of principal (the same hard cap for every profile; profiles only change how that share is spread across
+      strategies), so a realistic Vault APY is at most about one fifth of the rates above. The rest stays idle and
+      always withdrawable.
     </p>
   );
 }

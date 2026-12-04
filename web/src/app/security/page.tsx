@@ -12,7 +12,9 @@ export default function SecurityPage() {
         <p className="mt-3 text-sm leading-6 text-muted">
           The bounty program is currently in <strong className="text-fg">Phase 0: recognition only, no payout</strong>.
           There is no funded reward pool yet, and this page will not pretend otherwise. A bounty without money is a
-          hall of fame, and it is labeled as one.
+          hall of fame, and it is labeled as one. <strong className="text-fg">Bounty Safe: not deployed yet.
+          Funded: $0.</strong> No money has been set aside; the Safe address and the funding transaction will be
+          published here before any payout is promised.
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
           <li>

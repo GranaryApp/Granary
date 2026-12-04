@@ -255,6 +255,13 @@ export default function AboutPage() {
           ? "A loss marked provisional was booked while the strategy still held value for the Vault; that value can return as earnings on a later recall. Provisional amounts are part of the realized total, not subtracted from it."
           : "Provisional loss labeling is n/a in this version: the current contracts do not emit it, so no provisional figure is shown rather than a misleading zero."}
       </p>
+      <p className="mt-2 text-xs text-muted">
+        Verify independently: the same values are exposed as machine-readable JSON at{" "}
+        <a className="underline" href="/api/protocol">/api/protocol</a>,{" "}
+        <a className="underline" href="/api/timelock-queue">/api/timelock-queue</a> and{" "}
+        <a className="underline" href="/api/losses">/api/losses</a>, or read the contracts directly with the view
+        functions listed in Docs (owner(), DEPLOY_CAP_BPS(), getMinDelay(), balanceOf(address)).
+      </p>
 
       <h2 id="timelock-queue" className="mt-12 font-display text-2xl font-semibold">Timelock queue</h2>
       <p className="mt-1 text-sm text-muted">

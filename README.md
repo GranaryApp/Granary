@@ -1,8 +1,9 @@
 # Granary
 
 Granary is a vault protocol on Robinhood Chain (chain ID 4663). Users create
-their own vaults ("Silos") for ETH or USDG, pick a risk profile, and a capped
-share of each deposit is deployed into approved yield strategies. Users can
+their own vaults ("Silos") for ETH or USDG, pick a profile (a preference for
+how the deployed share is spread across strategies), and a capped share of
+each deposit is deployed into approved yield strategies. Users can
 also bundle tokenized stocks into on-chain indexes ("Sheaves").
 
 Live app: https://www.usegranary.app
@@ -12,7 +13,9 @@ Live app: https://www.usegranary.app
 - Each user gets a personal vault contract (a Silo clone) created by the
   factory. The vault owner is the only account that can withdraw principal.
 - At most 20% of a vault's principal may be deployed into strategies at any
-  time (per-profile caps, enforced on-chain). The rest stays idle in the vault.
+  time (one protocol-wide cap, `DEPLOY_CAP_BPS`, a compile-time constant
+  enforced on-chain; profiles only change how that 20% is spread across
+  strategies, never the total). The rest stays idle in the vault.
 - An executor account deploys and recalls funds within those caps. It cannot
   withdraw principal to itself and cannot exceed the caps.
 - Strategy earnings compound into principal when recalled. Losses are booked
@@ -67,7 +70,7 @@ Solidity 0.8.24, optimizer 200 runs, EVM version shanghai (see
 
 ## Security status
 
-Granary's test suite covers the protocol with 129 tests (unit, fuzz, invariant, and fork tests against live Robinhood Chain contracts). A Slither scan of `src/` reports no High-severity findings; the full scan is in `reports/slither.md`.
+The deployed contracts on this branch are covered by 129 tests (unit, fuzz, invariant, and fork tests against live Robinhood Chain contracts). The next-version branch carries the hardened code with 241 tests and 98.10% branch coverage; its coverage report is `reports/coverage.md` on that branch. A Slither scan of `src/` reports no High-severity findings; the full scan is in `reports/slither.md`.
 
 Use at your own risk. Deposit only what you can afford to lose.
 
