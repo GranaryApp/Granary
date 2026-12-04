@@ -2,4 +2,4 @@ Contact: mailto:security@usegranary.app
 Expires: 2027-12-04T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://www.usegranary.app/.well-known/security.txt
-Policy: https://github.com/GranaryApp/Granary/blob/main/SECURITY.md
+Policy: https://www.usegranary.app/security

@@ -70,6 +70,7 @@ export function footerColumns(): NavGroup[] {
         { href: "/docs#contracts", label: "Contracts", description: "" },
         { href: "/docs#security", label: "Security model", description: "" },
         { href: "/about", label: "Live settings", description: "" },
+        { href: "/security", label: "Bug bounty", description: "" },
       ],
     },
     {

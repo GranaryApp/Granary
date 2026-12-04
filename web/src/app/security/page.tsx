@@ -1,0 +1,88 @@
+import { PageHeader } from "@/components/PageHeader";
+
+export default function SecurityPage() {
+  return (
+    <main className="mx-auto w-full max-w-3xl px-5 pb-24 pt-10 lg:px-8">
+      <PageHeader section="Security" title="Security and Bug Bounty" mark="ledger">
+        How to report a vulnerability, what is in scope, and where the bounty program honestly stands today.
+      </PageHeader>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold">Bug bounty: Phase 0 (recognition only)</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          The bounty program is currently in <strong className="text-fg">Phase 0: recognition only, no payout</strong>.
+          There is no funded reward pool yet, and this page will not pretend otherwise. A bounty without money is a
+          hall of fame, and it is labeled as one.
+        </p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+          <li>
+            Valid reports in scope receive public credit in the Granary repository (hall of fame), with the
+            reporter&apos;s consent.
+          </li>
+          <li>
+            <strong className="text-fg">Retroactive payout commitment:</strong> once the bounty fund is funded to
+            the program&apos;s minimum target of $50,000, valid reports submitted during Phase 0 will be paid
+            retroactively at the severity rates in force when the funded program launches. Reports are timestamped
+            on receipt, so order and eligibility are not in dispute.
+          </li>
+          <li>
+            <strong className="text-fg">Review date: 2027-03-04.</strong> On or before this date, the program
+            status (funded, extended, or closed) will be updated here and in the repository. Phase 0 is not an
+            open-ended promise.
+          </li>
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold">Reporting a vulnerability</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Email <a className="underline underline-offset-4" href="mailto:security@usegranary.app">security@usegranary.app</a> with
+          a description of the issue and its impact, the affected contract address (or page URL for website issues),
+          and steps to reproduce, ideally with a proof of concept on a fork or test setup. Please do not disclose
+          the issue publicly before we have had a chance to respond and fix it.
+        </p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+          <li>We acknowledge every report within 72 hours.</li>
+          <li>We share a first assessment and, where relevant, a fix plan within 7 days.</li>
+          <li>We keep the reporter updated until the issue is resolved.</li>
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold">Scope</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">In scope:</p>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+          <li>All Granary contracts on Robinhood Chain mainnet (4663), including the strategies.</li>
+          <li>This web app, for issues that could affect users or the transactions the app asks them to sign.</li>
+        </ul>
+        <p className="mt-4 text-sm leading-6 text-muted">Out of scope:</p>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+          <li>Third-party protocols Granary builds on (Morpho, LayerBank, Uniswap). Report those to their teams.</li>
+          <li>The deactivated V1 deployment, except for issues that could move funds still held there.</li>
+          <li>Social engineering, phishing of individual users, and denial-of-service against public RPC infrastructure.</li>
+          <li>Issues that require a compromised user wallet or private key.</li>
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold">Safe harbor</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Security research done in good faith under this policy is welcome. If you test only with your own wallets
+          and funds, do not access or move other users&apos; funds or data, stop and report as soon as you confirm
+          an issue, and do not disclose publicly until it is fixed or 90 days have passed since your report, we will
+          not pursue legal action against you for your research.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold">Audit status</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          <strong className="text-fg">Audit pending, target Q1 2027.</strong> Trigger: as soon as TVL passes
+          $50,000 or before deposits are opened to the public, whichever comes first. Until then, deposits are not
+          opened to the general public; the contracts run for the team and for users who read the code themselves.
+          The engagement scope is documented in the repository.
+        </p>
+      </section>
+    </main>
+  );
+}

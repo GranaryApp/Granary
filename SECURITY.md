@@ -49,6 +49,30 @@ your research:
 - Do not disclose the issue publicly until it is fixed or 90 days have
   passed since your report, whichever comes first.
 
+## Bug bounty: Phase 0 (recognition only)
+
+The bounty program is currently in **Phase 0: recognition only, no payout**.
+There is no funded reward pool yet, and this page will not pretend otherwise.
+
+- Valid reports in scope receive public credit in this repository (hall of
+  fame) with the reporter's consent.
+- **Retroactive payout commitment:** once the bounty fund is funded to the
+  program's minimum target of **$50,000**, valid reports submitted during
+  Phase 0 will be paid retroactively at the severity rates in force when
+  the funded program launches. Reports are timestamped on receipt so the
+  order and eligibility are not in dispute.
+- **Review date: 2027-03-04.** On or before this date the program status
+  (funded, extended, or closed) will be updated here. Phase 0 is not an
+  open-ended promise.
+
+## Audit status
+
+**Audit pending, target Q1 2027.** Trigger: as soon as TVL passes $50,000
+or before deposits are opened to the public, whichever comes first. Until
+then, deposits are not opened to the general public; the contracts run for
+the team and for users who read the code themselves. The engagement scope
+is documented in `AUDIT-SCOPE.md` on the `next-version` branch.
+
 ## Status
 
 - A Slither scan of the contracts reports no High-severity findings (see
