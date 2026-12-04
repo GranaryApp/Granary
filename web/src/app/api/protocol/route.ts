@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createPublicClient, http, parseAbi, formatEther, formatUnits } from "viem";
-import { robinhoodChain, addresses } from "@/lib/config";
+import { robinhoodChain, addresses, externalAddresses } from "@/lib/config";
 
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
@@ -37,9 +37,17 @@ export async function GET() {
     chainId: 4663,
     contracts: {
       factory: addresses.factory,
+      siloImpl: externalAddresses.siloImpl,
+      lendingStrategy: addresses.lendingStrategy,
+      aaveLendingStrategy: externalAddresses.aaveStrategy,
+      liquidityStrategy: addresses.liquidityStrategy,
       yieldReserve: addresses.yieldReserve,
+      twapOracle: addresses.twapOracle,
       sheafFactory: addresses.sheafFactory,
+      sheafBasketImpl: externalAddresses.sheafImpl,
+      gduoIndex: externalAddresses.gduo,
       timelock: addresses.timelock,
+      protocolSafe: externalAddresses.protocolSafe,
     },
     owners: { factory: factoryOwner, yieldReserve: reserveOwner, sheafFactory: sheafOwner },
     deployCapBps: Number(deployCapBps),

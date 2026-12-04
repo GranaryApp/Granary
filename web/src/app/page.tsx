@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { StatTile } from "@/components/Common";
+import { CopyButton, StatTile } from "@/components/Common";
 import { useBasketAddresses } from "@/hooks/useBaskets";
 import { useLiveRates } from "@/hooks/useLiveRates";
 import { OwnershipNote, RealisticYieldNote } from "@/components/HomeNotes";
@@ -106,6 +106,7 @@ const CONTRACTS = [
   ["YieldReserve", addresses.yieldReserve],
   ["TwapOracle", addresses.twapOracle],
   ["SheafFactory", addresses.sheafFactory],
+  ["GDUO Index", externalAddresses.gduo],
   ["GranaryTimelock", addresses.timelock],
 ] as const;
 
@@ -151,6 +152,13 @@ export default function HomePage() {
             <Link href="/indexes" className="btn-secondary bg-bg/80 px-6 py-3 text-base">
               Explore Indexes
             </Link>
+          </div>
+          <div className="mt-6 flex max-w-full flex-col items-start gap-1.5 rounded-2xl border border-line bg-bg/80 px-4 py-3 sm:inline-flex sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2 sm:rounded-full sm:py-2">
+            <span className="text-sm font-semibold">$GRANARY</span>
+            <code className="break-all font-mono text-xs text-muted sm:text-sm">
+              0x34e1d4edf769b46ba7ab222d5cbc4f1a8329bc67
+            </code>
+            <CopyButton value="0x34e1d4edf769b46ba7ab222d5cbc4f1a8329bc67" />
           </div>
         </div>
       </section>

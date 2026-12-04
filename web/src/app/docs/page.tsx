@@ -14,6 +14,7 @@ const AAVE_STRATEGY = externalAddresses.aaveStrategy;
 const SILO_IMPL = externalAddresses.siloImpl;
 const SHEAF_IMPL = externalAddresses.sheafImpl;
 const SAFE = externalAddresses.protocolSafe;
+const GDUO = externalAddresses.gduo;
 const MORPHO_VAULT = externalAddresses.morphoVault;
 const LAYERBANK_POOL = externalAddresses.layerBankPool;
 
@@ -38,7 +39,8 @@ const CONTRACTS = [
   { name: "LiquidityStrategy", address: addresses.liquidityStrategy, blurb: "USDG liquidity on Uniswap V3 with TWAP and slippage guardrails." },
   { name: "SheafFactory", address: addresses.sheafFactory, blurb: "Creates fully backed stock-token indexes." },
   { name: "SheafBasketImpl", address: SHEAF_IMPL, blurb: "Index implementation. Each index is a clone." },
-  { name: "GranaryTimelock", address: addresses.timelock, blurb: "Timelock for sensitive protocol changes. Factory ownership is scheduled to move here; once it owns the factory, every admin change waits 48 hours (172,800 seconds) between scheduling and execution." },
+  { name: "GDUO Index", address: GDUO, blurb: "Live index token: a fixed basket of 50% AAPL and 50% NVDA stock tokens, fully backed by the tokens held in the index contract." },
+  { name: "GranaryTimelock", address: addresses.timelock, blurb: "Timelock for sensitive protocol changes. The ownership transfer was executed on 2026-12-04: this timelock now owns the factory, the YieldReserve, and the SheafFactory, so every admin change waits 48 hours (172,800 seconds) between scheduling and execution." },
   { name: "Protocol Safe", address: SAFE, blurb: "Protocol multisig. The live factory owner is read from the chain on the About page, so check it there before you rely on any setting." },
 ] as const;
 

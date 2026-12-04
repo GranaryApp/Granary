@@ -77,6 +77,8 @@ export const externalAddresses = {
   siloImpl: "0xd1F317dCE23Fc9C430Dc0039c2427EE8bb5Ab7E5" as Address,
   sheafImpl: "0x4948c56daA996F91aF8635AF083a4aDA6dB55358" as Address,
   protocolSafe: "0xf128e7c11ac38a718b5f404803ae0f937824bc4d" as Address,
+  /** GDUO index (AAPL 50% + NVDA 50%), a SheafBasket clone created by SheafFactory. */
+  gduo: "0xc563D76f17C9b2481576bc98fFB993070802a3bD" as Address,
   morphoVault: "0xBeEff033F34C046626B8D0A041844C5d1A5409dd" as Address,
   layerBankPool: "0x433e21dC2BF027910B1635653c2Eb630bC7dAD43" as Address,
   layerBankWethToken: "0xd94b08633ac67224C8E63b1949DB29b250dBe3B8" as Address,
