@@ -20,10 +20,17 @@ export default function SecurityPage() {
             reporter&apos;s consent.
           </li>
           <li>
-            <strong className="text-fg">Retroactive payout commitment:</strong> once the bounty fund is funded to
-            the program&apos;s minimum target of $15,000, valid reports submitted during Phase 0 will be paid
-            retroactively at the severity rates in force when the funded program launches. Reports are timestamped
-            on receipt, so order and eligibility are not in dispute.
+            <strong className="text-fg">Retroactive payout commitment:</strong> once the bounty fund reaches the
+            $15,000 cap, valid reports submitted during Phase 0 will be paid retroactively at the severity rates
+            below. Reports are timestamped on receipt, so order and eligibility are not in dispute.
+          </li>
+          <li>
+            <strong className="text-fg">Severity rates (when funded):</strong> Critical $10,000, High $3,000,
+            Medium $750, Low $200.
+          </li>
+          <li>
+            <strong className="text-fg">Payout caps:</strong> total payouts are capped at $15,000 per year, and
+            while TVL is below $100,000 total payouts are additionally capped at 10% of TVL.
           </li>
           <li>
             <strong className="text-fg">Review date: 2027-03-04.</strong> On or before this date, the program
