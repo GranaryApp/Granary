@@ -3,7 +3,7 @@
 Prepared 2026-12-04. This document defines the scope for a third-party
 security audit engagement.
 
-**Audit pending, target Q1 2027.** Trigger: as soon as TVL passes $50,000
+**Audit pending, target Q2 2027.** Trigger: as soon as TVL passes $50,000
 or before deposits are opened to the public, whichever comes first. Until
 the audit is complete, deposits are not opened to the general public; the
 next-version contracts run for the team and for users who read the code
