@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { AddressLink } from "@/components/Common";
 import { PageHeader } from "@/components/PageHeader";
 import { addresses, externalAddresses } from "@/lib/config";
 
@@ -15,8 +14,6 @@ const SILO_IMPL = externalAddresses.siloImpl;
 const SHEAF_IMPL = externalAddresses.sheafImpl;
 const SAFE = externalAddresses.protocolSafe;
 const GDUO = externalAddresses.gduo;
-const MORPHO_VAULT = externalAddresses.morphoVault;
-const LAYERBANK_POOL = externalAddresses.layerBankPool;
 
 const SECTIONS = [
   { id: "how-it-works", label: "How it works" },
@@ -162,11 +159,11 @@ export default function DocsPage() {
       <H2 id="strategies">Strategies</H2>
       <P>
         <strong className="text-fg">LendingStrategy (USDG)</strong> supplies USDG to the Morpho Steakhouse USDG vault
-        (<AddressLink address={MORPHO_VAULT} />) and earns lending yield, tracked per vault by share balance.
+        and earns lending yield, tracked per vault by share balance.
       </P>
       <P>
         <strong className="text-fg">AaveLendingStrategy: WETH lending via LayerBank (Aave V3 fork)</strong> supplies WETH to the LayerBank lending market
-        (<AddressLink address={LAYERBANK_POOL} />, Aave V3 style) and earns supply yield, tracked per vault in scaled
+        (Aave V3 style) and earns supply yield, tracked per vault in scaled
         aToken units.
       </P>
       <P>
@@ -221,7 +218,6 @@ export default function DocsPage() {
           <div key={c.name} className="rounded-xl border border-line p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-display font-semibold">{c.name}</span>
-              <AddressLink address={c.address} />
             </div>
             <p className="mt-1 text-sm text-muted">{c.blurb}</p>
           </div>

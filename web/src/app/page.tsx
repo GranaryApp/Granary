@@ -44,7 +44,6 @@ const PRINCIPLES = [
   "Verified on Sourcify",
 ];
 
-const EXPLORER = "https://robinhoodchain.blockscout.com/address/";
 const SOURCIFY = "https://repo.sourcify.dev/4663/";
 
 const INTEGRATIONS = [
@@ -109,8 +108,6 @@ const CONTRACTS = [
   ["GDUO Index", externalAddresses.gduo],
   ["GranaryTimelock", addresses.timelock],
 ] as const;
-
-const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 export default function HomePage() {
   const stats = useProtocolStats();
@@ -181,16 +178,6 @@ export default function HomePage() {
                 <p className="mt-1 text-xs text-muted">
                   {i.rate === "morpho" ? "7-day trailing, read live from chain" : "Current supply rate, read live from chain"}
                 </p>
-              )}
-              {i.address && (
-                <a
-                  href={EXPLORER + i.address}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 font-mono text-xs text-barn underline-offset-4 hover:underline dark:text-wheat"
-                >
-                  {short(i.address)} ↗
-                </a>
               )}
             </div>
           ))}
@@ -275,7 +262,6 @@ export default function HomePage() {
             <thead>
               <tr className="border-b border-line text-xs text-muted">
                 <th className="px-5 py-3 font-medium">Contract</th>
-                <th className="px-5 py-3 font-medium">Address</th>
                 <th className="px-5 py-3 font-medium">Source</th>
               </tr>
             </thead>
@@ -283,12 +269,6 @@ export default function HomePage() {
               {CONTRACTS.map(([name, address]) => (
                 <tr key={name} className="border-b border-line/60 last:border-0">
                   <td className="whitespace-nowrap px-5 py-3 font-medium">{name}</td>
-                  <td className="whitespace-nowrap px-5 py-3">
-                    <a href={EXPLORER + address} target="_blank" rel="noreferrer" className="font-mono text-xs hover:underline">
-                      <span className="hidden sm:inline">{address}</span>
-                      <span className="sm:hidden">{short(address)}</span>
-                    </a>
-                  </td>
                   <td className="whitespace-nowrap px-5 py-3">
                     <a href={SOURCIFY + address} target="_blank" rel="noreferrer" className="text-xs text-barn hover:underline dark:text-wheat">
                       Sourcify ↗

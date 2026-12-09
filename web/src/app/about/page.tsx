@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useReadContracts } from "wagmi";
 
-import { AddressLink } from "@/components/Common";
 import { useProtocolHealth } from "@/hooks/useProtocolHealth";
 import { useTimelockQueue } from "@/hooks/useTimelockQueue";
 import { factoryAbi, yieldReserveAbi } from "@/lib/abis";
@@ -82,8 +81,6 @@ export default function AboutPage() {
   };
 
   const deployCapBps = value<number>(0);
-  const executor = value<string>(1);
-  const guardian = value<string>(2);
   const depositsPaused = value<boolean>(3);
   const availableWeth = value<bigint>(4);
   const availableUsdg = value<bigint>(5);
@@ -151,14 +148,7 @@ export default function AboutPage() {
         <div className="flex flex-wrap justify-between gap-2">
           <dt className="text-muted">Factory owner</dt>
           <dd>
-            {factoryOwner ? (
-              <>
-                {ownerLabel && <span className="mr-2 text-muted">{ownerLabel}</span>}
-                <AddressLink address={factoryOwner} />
-              </>
-            ) : (
-              "…"
-            )}
+{factoryOwner ? (ownerLabel ?? "Set") : "…"}
           </dd>
         </div>
         {health.pendingOwner && health.pendingOwner !== "0x0000000000000000000000000000000000000000" && (
@@ -166,7 +156,6 @@ export default function AboutPage() {
             <dt className="shrink-0 text-muted">Pending owner</dt>
             <dd className="min-w-0 text-right">
               {health.pendingIsTimelock && <span className="block text-xs text-muted">GranaryTimelock · accept queued</span>}
-              <AddressLink address={health.pendingOwner} />
             </dd>
           </div>
         )}
@@ -202,12 +191,7 @@ export default function AboutPage() {
                 {health.executorTxCount === 0 ? "not started yet" : `${health.executorTxCount} txs sent`}
               </span>
             )}
-            {executor ? <AddressLink address={executor} /> : "…"}
           </dd>
-        </div>
-        <div className="flex flex-wrap justify-between gap-2">
-          <dt className="text-muted">Guardian</dt>
-          <dd>{guardian ? <AddressLink address={guardian} /> : "…"}</dd>
         </div>
         <div className="flex flex-wrap justify-between gap-2">
           <dt className="text-muted">Reserve available (ETH)</dt>
@@ -322,7 +306,6 @@ export default function AboutPage() {
               <p className="font-display font-semibold">{contract.name}</p>
               <p className="text-sm text-muted">{contract.blurb}</p>
             </div>
-            <AddressLink address={contract.address} />
           </li>
         ))}
       </ul>

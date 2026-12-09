@@ -536,7 +536,7 @@ export function SiloCard({
               <ul className="mt-1 space-y-1">
                 {positions.positions.map((p) => (
                   <li key={p.strategy} className="flex flex-wrap justify-between gap-2 text-xs">
-                    <AddressLink address={p.strategy} />
+                    <span>Strategy position</span>
                     <span className="font-mono">
                       {formatAmount(p.deployed, decimals, 6)} → {formatAmount(p.value, decimals, 6)} {symbol}
                     </span>
